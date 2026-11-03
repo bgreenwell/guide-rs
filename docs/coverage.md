@@ -1,10 +1,10 @@
 # GUIDE 46.3 coverage and remaining work
 
-Updated **2026-11-02**, through algorithm revision **`guide-rs-0.1-experimental-reference28`**.
+Updated **2026-11-02**, through algorithm revision **`guide-rs-0.1-experimental-reference29`**.
 
 **guide-rs is a working subset of GUIDE, not a full replacement.** Its strongest native validation is for constant classification/regression, multiple-linear squared-error trees, and pruning. Other implemented losses and ensembles have narrower independent checks. No complete subsystem is certified equivalent to every GUIDE option.
 
-The primary oracle is the pinned GUIDE **46.3** build of July 11, 2026; **46.2** is a secondary regression reference. Documentation comes from the **46.1** manual and history through 46.2. The fixed acceptance corpus contains **652 native captures across 326 distinct cases**, plus separately recorded diagnostics. See [reference provenance](reference-upstream.md) and [validation results](validation.md).
+The primary oracle is the pinned GUIDE **46.3** build of July 11, 2026; **46.2** is a secondary regression reference. Documentation comes from the **46.1** manual and history through 46.2. The fixed acceptance corpus contains **682 native captures across 341 distinct cases**, plus separately recorded diagnostics. See [reference provenance](reference-upstream.md) and [validation results](validation.md).
 
 A checked box below means the stated capability exists with tests. It does **not** certify full native parity. Unchecked boxes identify remaining work, including validation of existing implementations.
 
@@ -54,7 +54,7 @@ A checked box below means the stated capability exists with tests. It does **not
 
 These are the next priorities before expanding into the missing specialized families.
 
-- [ ] Establish native tie-breaking among exactly tied multi-predictor scores. Zero-gain splitting (`min_gain = 0`) and same-class leaf merging are resolved; the singleton zero-score rule is resolved. Native tie order is not column order and is recorded as a known difference.
+- [ ] Establish native tie-breaking among exactly tied interaction-pair and linear-split scores. Zero-gain splitting (`min_gain = 0`) and same-class leaf merging are resolved; the singleton zero-score rule is resolved, and so is the tie order of main-effect tests, which follows GUIDE's sort of all candidates' 1-df values (reference29).
 - [ ] Identify how native GUIDE scores the parent cuts of an interaction pair. With constant leaves it runs the two-level search at every depth, with parent cuts on its fixed grid (both now matched, reference17), but its chosen cut still differs from the best two-level loss in about one case in five; most remaining variable differences are exact ties between two equivalent trees. Pairs with linear leaves are unverified ([selection validation](selection-validation.md#interaction-pairs-2026-10-26)).
 - [ ] Validate high-cardinality categorical linear searches, near-tied partitions, broader missing patterns and projected/periodic split defaults. Multiclass categorical search above 11 levels is implemented and validated; when both sides have the same number of levels its orientation follows native eigenvector signs, which are not reproduced.
 - [x] Match native regression selection tests for few-valued variables: grouping by value with values seen once pooled, and no test for a single observed value ([validation](validation.md#few-valued-selection-tests-2026-10-31)).
@@ -65,7 +65,11 @@ These are the next priorities before expanding into the missing specialized fami
 - [ ] Reproduce the linear-split test of native classification importance trees, which accounts for the remaining RHC differences; then finish 50% thresholds, zero-null fallback conventions and missing-flag aggregation.
 - [x] Missing-value flags with polynomial node models (split-only) and linear/stepwise node models (converted to categorical `both` features, GUIDE's M-to-B conversion).
 - [x] Match native numerical cuts in quantile, two-quantile and Poisson trees: the cut scan on tied values and missing blocks, its longer span once any numeric split variable has a missing value in the file, missing rows sent left, and split losses counting each row once at the weighted node quantile ([validation](validation.md#quantile-and-poisson-cut-scan-2026-11-02)).
-- [ ] Match native categorical subset search in quantile, two-quantile, Poisson and polynomial trees, now the first difference on most of those manual examples ([manual examples](manual-examples.md)).
+- [x] Match native categorical search in constant quantile, two-quantile and Poisson trees and through 11 levels in polynomial trees, with the classes and residual groups selection uses in those trees, the tie order of selected variables and the rule that stops deep nodes ([validation](validation.md#categorical-search-and-selection-by-family-2026-11-02)).
+- [ ] Reproduce the second discriminant coordinate of polynomial trees above 11 levels (`ce-polynomial` node 6, the root of `nhtsa-polynomial`), a null direction of the eigenproblem.
+- [ ] Match categorical search in Poisson and quantile trees with linear leaves (`lungcancer-poisson-offset`, `ce-quantile-linear`), and in trees with flagged categorical variables.
+- [ ] Find the next variable when the selected one has no admissible split: Poisson trees where every cut leaves a child without a positive count (`solder-poisson` nodes 28 and 254) move on natively, and end the node here.
+- [ ] Explain the size of the pruned `ce-two-quantiles` tree (24 leaves, native 4), including whether GUIDE's random folds account for it.
 - [ ] Confirm the cut scan's trigger for fit-only and periodic columns (no probe yet), and whether linear quantile leaves use weights as guide-rs does.
 - [ ] Missing-value flags on periodic parents, and native parity of polynomial and linear trees whose regressors have missing values or that use interaction pairs.
 - [ ] Validate GUIDE's polynomial degree selection, missing handling and model-specific fallback rules.

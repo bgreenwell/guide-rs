@@ -558,7 +558,7 @@ fn poisson_deviance_is_accurate_near_a_perfect_fit() {
 }
 
 #[test]
-fn poisson_categorical_search_groups_equal_rates() {
+fn poisson_categorical_search_orders_levels_by_mean_count() {
     let mut d = data(vec![0.0; 30]);
     d.schema[0].feature_type = FeatureType::Categorical;
     for i in 0..30 {
@@ -575,15 +575,17 @@ fn poisson_categorical_search_groups_equal_rates() {
         task: Task::Regression {
             loss: Loss::Poisson,
         },
+        max_depth: 1,
         ..options()
     };
     let m = FittedModel::fit(&d, &o).unwrap();
-    // The partition {a,c}|{b} has exactly zero deviance, the global minimum.
-    for (actual, y) in predictions(&m, &d).iter().zip(&d.targets) {
-        assert!(
-            (actual - y.number().unwrap()).abs() < 1e-8,
-            "{actual} vs {y:?}"
-        );
+    // GUIDE sorts levels by mean count even with an exposure, so the zero-deviance
+    // partition {a,c}|{b} is not among its candidates. Native 46.3 takes {c}.
+    match &m.trees[0].root.split {
+        Some(Split::Categorical {
+            left_categories, ..
+        }) => assert_eq!(left_categories, &["c".to_owned()]),
+        other => panic!("{other:?}"),
     }
 }
 

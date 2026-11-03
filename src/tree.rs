@@ -1,5 +1,5 @@
 use crate::{
-    node::{Context, sorted_category_levels},
+    node::{Context, category_level_order, sorted_category_levels},
     selection::{self, SelectionMode},
     *,
 };
@@ -894,6 +894,7 @@ pub(crate) fn grow(
             .all(|w| ctx.y[w[0]] == ctx.y[w[1]] && ctx.data.offset(w[0]) == ctx.data.offset(w[1]));
     if depth >= ctx.options.max_depth
         || ids.len() < 2 * ctx.options.min_samples_leaf
+        || (depth > 0 && ids.len() == 2 * ctx.options.min_samples_leaf)
         || impurity / ctx.root_weight <= ctx.options.min_gain
         || constant_response
         || (mode == SelectionMode::Importance && importance_stops(ctx, ids))
@@ -914,12 +915,12 @@ pub(crate) fn grow(
         features.sort_unstable();
     }
     let selection = selection::select(ctx, ids, &node.model, &features, mode);
-    // Without interaction tests GUIDE stops nodes at depth 4 and below whose
-    // selected variable is not significant at the level for the largest of K
-    // independent 1-df chi-squares: p > 1 - (1 - alpha)^(1/K).
+    // Where interaction tests did not run, GUIDE stops nodes at depth 4 and
+    // below whose selected variable is not significant at the level for the
+    // largest of K independent 1-df chi-squares: p > 1 - (1 - alpha)^(1/K).
     if mode == SelectionMode::Fit
         && depth >= 4
-        && !(ctx.options.interactions && ctx.pair_tests())
+        && !selection.pair_tested
         && let Some(log_p) = selection
             .features
             .first()
@@ -1097,6 +1098,9 @@ pub(crate) fn grow(
                         ctx.options.node_model,
                         NodeModel::Linear | NodeModel::Polynomial { .. }
                     )
+                    // Their categorical cuts minimize another criterion, so the
+                    // split loss can rise.
+                    || matches!(ctx.loss, Loss::Quantile { .. } | Loss::DualQuantile { .. })
                     || stats::less_or_close(score, impurity))))
     {
         // Numeric cuts default to the right when missingness was not observed,
@@ -1822,6 +1826,180 @@ fn discriminant_sets(
     }
     sets
 }
+/// The left sets GUIDE considers for categorical feature `j` in constant
+/// quantile, two-quantile and Poisson trees and in polynomial trees past the
+/// exhaustive limit, which treat missing values as a level. None for other
+/// trees and for features with a missing-value flag.
+fn guide_level_sets(
+    ctx: &Context<'_>,
+    ids: &[usize],
+    j: usize,
+) -> Option<Vec<(Vec<String>, Option<bool>)>> {
+    let constant = ctx.options.node_model == NodeModel::Constant
+        && matches!(
+            ctx.loss,
+            Loss::Quantile { .. } | Loss::DualQuantile { .. } | Loss::Poisson
+        );
+    let polynomial = matches!(ctx.options.node_model, NodeModel::Polynomial { .. })
+        && ctx.loss == Loss::SquaredError;
+    if !(constant || polynomial) || ctx.flags[j].is_some() {
+        return None;
+    }
+    let levels = &ctx.category_levels[j];
+    // The node's rows in each of the file's levels, indexed as GUIDE does.
+    let mut rows = vec![vec![]; levels.len()];
+    for &i in ids {
+        let label = ctx.data.rows[i][j].label();
+        if let Ok(l) = levels.binary_search_by(|level| category_level_order(level, &label)) {
+            rows[l].push(i);
+        }
+    }
+    let set = |order: &[usize]| {
+        let mut left: Vec<String> = order.iter().filter_map(|&l| levels[l].clone()).collect();
+        left.sort();
+        let missing = ids.iter().any(|&i| ctx.data.rows[i][j].is_missing());
+        (
+            left,
+            missing.then(|| order.iter().any(|&l| levels[l].is_none())),
+        )
+    };
+    if polynomial {
+        // GUIDE cuts the levels on discriminant coordinates of the signs of the
+        // node's residuals. Two classes give one real coordinate, the levels'
+        // share of positive residuals; the second, a null direction of its
+        // eigenproblem, is not reproduced.
+        let model = ctx.fit_child(ids);
+        let share = |r: &[usize]| {
+            let positive = r
+                .iter()
+                .filter(|&&i| {
+                    ctx.y[i]
+                        > model.fitting_scalar(&ctx.data.rows[i], ctx.data.offset(i), &ctx.loss)
+                })
+                .map(|&i| ctx.weights[i])
+                .sum::<f64>();
+            positive / r.iter().map(|&i| ctx.weights[i]).sum::<f64>()
+        };
+        let mut order: Vec<usize> = (0..levels.len()).filter(|&l| !rows[l].is_empty()).collect();
+        let shares: Vec<f64> = rows
+            .iter()
+            .map(|r| if r.is_empty() { 0.0 } else { share(r) })
+            .collect();
+        order.sort_by(|&a, &b| shares[a].total_cmp(&shares[b]));
+        return Some((1..order.len()).map(|cut| set(&order[..cut])).collect());
+    }
+    // The node's levels sorted by `keys`. Levels absent from the node stay in the
+    // sort, which is not stable, so they affect how tied levels end up ordered.
+    let sorted = |mut keys: Vec<f64>| {
+        let mut order: Vec<usize> = (0..levels.len()).collect();
+        crate::discriminant::slatec_sort(&mut keys, &mut order);
+        order.retain(|&l| !rows[l].is_empty());
+        order
+    };
+    match ctx.loss {
+        Loss::Quantile { probability } => {
+            // One cut of the levels sorted by their weighted quantiles: the one
+            // with the least weighted loss, unlike numeric cuts, whose loss
+            // counts each row once.
+            let order = sorted(
+                rows.iter()
+                    .map(|r: &Vec<usize>| {
+                        if r.is_empty() {
+                            -f64::MAX
+                        } else {
+                            let values: Vec<(f64, f64)> =
+                                r.iter().map(|&i| (ctx.y[i], ctx.weights[i])).collect();
+                            stats::weighted_quantile(&values, probability)
+                        }
+                    })
+                    .collect(),
+            );
+            let side_loss = |side: &[usize]| {
+                let values: Vec<(f64, f64)> = side
+                    .iter()
+                    .flat_map(|&l| rows[l].iter())
+                    .map(|&i| (ctx.y[i], ctx.weights[i]))
+                    .collect();
+                let q = stats::weighted_quantile(&values, probability);
+                values
+                    .iter()
+                    .map(|&(y, w)| w * crate::node::observation_loss(&ctx.loss, y, q))
+                    .sum::<f64>()
+            };
+            let size = |side: &[usize]| side.iter().map(|&l| rows[l].len()).sum::<usize>();
+            let mut best: Option<(f64, usize)> = None;
+            for cut in 1..order.len() {
+                let (left, right) = order.split_at(cut);
+                if size(left) < ctx.options.min_samples_leaf
+                    || size(right) < ctx.options.min_samples_leaf
+                {
+                    continue;
+                }
+                let loss = side_loss(left) + side_loss(right);
+                if best.is_none_or(|(b, _)| loss < b) {
+                    best = Some((loss, cut));
+                }
+            }
+            Some(best.map_or(vec![], |(_, cut)| vec![set(&order[..cut])]))
+        }
+        Loss::Poisson => {
+            // Every cut of the levels sorted by mean count, even with an exposure.
+            let order = sorted(
+                rows.iter()
+                    .map(|r: &Vec<usize>| {
+                        if r.is_empty() {
+                            f64::MAX
+                        } else {
+                            let count: f64 = r.iter().map(|&i| ctx.y[i] * ctx.weights[i]).sum();
+                            count / r.iter().map(|&i| ctx.weights[i]).sum::<f64>()
+                        }
+                    })
+                    .collect(),
+            );
+            Some((1..order.len()).map(|cut| set(&order[..cut])).collect())
+        }
+        Loss::DualQuantile { lower, upper } => {
+            // One cut: the levels sorted by their weighted share of the lowest
+            // class, cut where the two-class Gini of that class against the
+            // rest is smallest, the last such cut when several tie.
+            let class = crate::selection::dual_quantile_class(ctx, ids, lower, upper);
+            let weights = |r: &[usize]| -> (f64, f64) {
+                r.iter().fold((0.0, 0.0), |(a, b), &i| {
+                    if class(ctx.y[i]) == 0 {
+                        (a + ctx.weights[i], b)
+                    } else {
+                        (a, b + ctx.weights[i])
+                    }
+                })
+            };
+            let table: Vec<(f64, f64)> = rows.iter().map(|r| weights(r)).collect();
+            let share = |l: usize| table[l].0 / (table[l].0 + table[l].1);
+            let mut order: Vec<usize> =
+                (0..levels.len()).filter(|&l| !rows[l].is_empty()).collect();
+            order.sort_by(|&a, &b| share(a).total_cmp(&share(b)));
+            let gini = |a: f64, b: f64| if a + b > 0.0 { a * b / (a + b) } else { 0.0 };
+            let total = table.iter().fold((0.0, 0.0), |t, x| (t.0 + x.0, t.1 + x.1));
+            let (mut left, mut count_left) = ((0.0, 0.0), 0);
+            let mut best: Option<(f64, usize)> = None;
+            for cut in 1..order.len() {
+                let l = order[cut - 1];
+                left = (left.0 + table[l].0, left.1 + table[l].1);
+                count_left += rows[l].len();
+                if count_left < ctx.options.min_samples_leaf
+                    || ids.len() - count_left < ctx.options.min_samples_leaf
+                {
+                    continue;
+                }
+                let loss = gini(left.0, left.1) + gini(total.0 - left.0, total.1 - left.1);
+                if best.is_none_or(|(b, _)| loss <= b) {
+                    best = Some((loss, cut));
+                }
+            }
+            Some(best.map_or(vec![], |(_, cut)| vec![set(&order[..cut])]))
+        }
+        _ => None,
+    }
+}
 /// GUIDE 46.2/46.3 put the side with fewer categories on the left, counting
 /// missing values as one category, or each flag code and uncoded missing
 /// values separately; ties keep the given orientation. Unseen levels and
@@ -2086,11 +2264,13 @@ fn candidates_sorted(
             let known: Vec<String> = groups.keys().cloned().collect();
             let k = known.len();
             // Mean ordering is sufficient for constant SSE leaves, but can
-            // omit the optimum when child regression slopes differ. Bound the
-            // exhaustive model-based search at the existing 11-level limit.
-            let exhaustive_linear = ctx.options.node_model == NodeModel::Linear
-                && ctx.loss == Loss::SquaredError
-                && k <= 11;
+            // omit the optimum when child regression slopes differ. GUIDE
+            // searches every subset through 11 levels.
+            let exhaustive_linear = matches!(
+                ctx.options.node_model,
+                NodeModel::Linear | NodeModel::Polynomial { .. }
+            ) && ctx.loss == Loss::SquaredError
+                && k <= MAX_EXHAUSTIVE_LEVELS;
             if exhaustive_linear {
                 // Native orientation fixes the first locally observed level
                 // on the left. Include missingness as the lexical token NA;
@@ -2110,13 +2290,23 @@ fn candidates_sorted(
                         .filter(|(i, _)| *i == 0 || mask & (1 << (i - 1)) != 0)
                         .map(|(_, level)| level)
                         .collect();
-                    result.push(Split::Categorical {
+                    let split = Split::Categorical {
                         feature: j,
                         left_categories: left.iter().filter_map(|level| (*level).clone()).collect(),
                         known_categories: known.clone(),
                         missing_left: left.iter().any(|level| level.is_none()),
                         unknown_left: false,
                         missing_codes: None,
+                    };
+                    result.push(if ctx.options.node_model == NodeModel::Linear {
+                        split
+                    } else {
+                        let node_missing: Vec<&[Value]> = ids
+                            .iter()
+                            .map(|&i| ctx.data.rows[i].as_slice())
+                            .filter(|row| row[j].is_missing())
+                            .collect();
+                        orient_fewer_left(split, &node_missing)
                     });
                 }
                 return result;
@@ -2124,10 +2314,16 @@ fn candidates_sorted(
             if k < 2 {
                 return result;
             }
-            // Each set may fix the missing route (discriminant search scores
-            // missing values as a level); otherwise every route is tried.
+            // Each set may fix the missing route (discriminant and quantile
+            // searches score missing values as a level); otherwise every route
+            // is tried.
             let sets: Vec<(Vec<String>, Option<bool>)> =
-                if ctx.classes.len() > 2 && k > MAX_EXHAUSTIVE_LEVELS {
+                if let Some(sets) = guide_level_sets(ctx, ids, j) {
+                    // Only these sets: a split of missing values alone is a
+                    // candidate only when it is one of them.
+                    result.clear();
+                    sets
+                } else if ctx.classes.len() > 2 && k > MAX_EXHAUSTIVE_LEVELS {
                     discriminant_sets(ctx, ids, j, &known)
                 } else if ctx.classes.len() > 2 {
                     (1..(1usize << (k - 1)))
