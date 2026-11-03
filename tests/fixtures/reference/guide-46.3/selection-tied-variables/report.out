@@ -1,0 +1,118 @@
+             GGG   U   U  I  DDDD   EEEE
+            G   G  U   U  I  D   D  E
+            G      U   U  I  D   D  E
+            G  GG  U   U  I  D   D  EEE
+            G   G  U   U  I  D   D  E
+            G   G  U   U  I  D   D  E
+             GGG    UUU   I  DDDD   EEEE
+   
+ GUIDE Classification and Regression Trees and Forests
+ Version 46.3 (Build date: July 11, 2026)          
+ Compiled with NAG Fortran 7.2 on macOS Tahoe 26.4.1 for Apple ARM processors    
+ Copyright (c) 1997-2023 Wei-Yin Loh. All rights reserved.
+ This software is based upon work partially supported by the U.S. Army Research Office,
+ National Science Foundation, National Institutes of Health,
+ Bureau of Labor Statistics, USDA Economic Research Service, and Eli Lilly.
+  
+ This job was started on 11/02/26 at 21:22
+  
+ Quantile regression tree with quantile probability 0.5000
+ No pruning
+ DSC file: data.dsc
+ Training sample file: data.txt
+ Missing value code: NA
+ Records in data file start on line 2
+ D variable is y
+ Piecewise constant model
+ Number of records in data file: 160
+ Length of longest entry in data file: 7
+  
+ Summary information for training sample of size 160
+ d=dependent, b=split and fit cat variable using indicator variables,
+ c=split-only categorical, i=fit-only categorical (via indicators),
+ s=split-only numerical, n=split and fit numerical, f=fit-only numerical,
+ m=missing-value flag variable, p=periodic variable, w=weight
+                                                  #Codes/           
+                                                  Levels/           
+  Column  Name            Minimum      Maximum    Periods   #Missing
+       1  a          s   0.3300E-02   0.9947    
+       2  s1         s   0.1500E-02   0.9895    
+       3  c          c                                  2
+       4  s2         s   0.1500E-02   0.9895    
+       5  k          s    7.000        7.000                          constant
+       6  s3         s   0.1500E-02   0.9895    
+       7  d          c                                  2
+       8  y          d  -0.5589        2.938    
+  
+ Numbers of N, F, S, and P below exclude constant variables
+      Total  #cases w/   #missing
+     #cases    miss. D  ord. vals   #X-var   #N-var   #F-var   #S-var
+        160          0          0        0        0        0        4
+     #P-var   #M-var   #B-var   #C-var   #I-var
+          0        0        0        2        0
+ Number of constant S variables: 1
+ Number of cases used for training: 160
+  
+ Nodewise interaction tests on all variables
+ Split values for N and S variables based on exhaustive search
+ Maximum number of interaction splits: 100
+ Maximum number of split levels: 1
+ Minimum node sample size: 2
+ Ranks of variables and their 1-df chi-squared values at root node
+      1  0.1377E+03   d
+      2  0.9941E+02   s3
+      3  0.9941E+02   s2
+      4  0.9941E+02   s1
+      5  0.5520E+00   a
+      6  0.4010E+00   c
+
+  
+ Structure of final tree. Each terminal node is marked with a T.
+  
+ D-quant is quantile of y in the node
+ Cases fit give the number of cases used to fit node
+        Node    Total    Cases Matrix    Node    Split          Other
+        label   cases      fit  rank    D-quant  variable       variables
+           1      160      160     1  1.705E+00  d 
+           2T      74       74     1  7.045E-02  s2 
+           3T      86       86     1  2.061E+00  s2 
+  
+ Number of terminal nodes of final tree: 2
+ Total number of nodes of final tree: 3
+ Second best split variable (based on curvature test) at root node is s3
+  
+ Regression tree:
+ For categorical variable splits, values not in training data go to the right
+  
+ Node 1: d = "B"
+   Node 2: y sample quantile = 0.70450000E-01
+ Node 1: d /= "B"
+   Node 3: y sample quantile = 2.0610000
+ 
+ ***************************************************************
+  
+ WARNING: p-values below not adjusted for split search. For a bootstrap solution see:
+  
+ 1. Loh et al. (2016), "Identification of subgroups with differential treatment effects
+ for longitudinal and multiresponse variables", Statistics in Medicine, v.35, 4837-4855.
+  
+ 2. Loh et al. (2019), "Subgroups from regression trees with adjustment for prognostic
+ effects and post-selection inference", Statistics in Medicine, v.38, 545-557.
+  
+ 3. Loh and Zhou (2020), "The GUIDE approach to subgroup identification",
+ in "Design and Analysis of Subgroups with Biopharmaceutical Applications", Springer, pp.147-165.
+  
+Node 1: Intermediate node
+ A case goes into Node 2 if d = "B"
+ d mode = "A"
+ Predicted quantile = 1.70460
+ ----------------------------
+Node 2: Terminal node
+ Predicted quantile = 0.704500E-01
+ ----------------------------
+Node 3: Terminal node
+ Predicted quantile = 2.06100
+ ----------------------------
+ Observed and fitted values are stored in predictions.txt
+ Split and fit variable names are stored in splits.txt
+ Elapsed time in seconds: 0.91290E-02

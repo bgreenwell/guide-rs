@@ -1,0 +1,19 @@
+         1 c c c        3   "L00" "L03" "L07"
+         2 c c c        1   "L03"
+         4 t NONE NONE   t
+         2 c c c        1   "L03"
+         5 c c c        1   "L00"
+        10 t NONE NONE   t
+         5 c c c        1   "L00"
+        11 t NONE NONE   t
+         1 c c c        3   "L00" "L03" "L07"
+         3 c c c        2   "L02" "L05"
+         6 c c c        1   "L02"
+        12 t NONE NONE   t
+         6 c c c        1   "L02"
+        13 t NONE NONE   t
+         3 c c c        2   "L02" "L05"
+         7 c c c        1   "L01"
+        14 t NONE NONE   t
+         7 c c c        1   "L01"
+        15 t c c   t

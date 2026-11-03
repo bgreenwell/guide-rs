@@ -1,0 +1,650 @@
+             GGG   U   U  I  DDDD   EEEE
+            G   G  U   U  I  D   D  E
+            G      U   U  I  D   D  E
+            G  GG  U   U  I  D   D  EEE
+            G   G  U   U  I  D   D  E
+            G   G  U   U  I  D   D  E
+             GGG    UUU   I  DDDD   EEEE
+   
+ GUIDE Classification and Regression Trees and Forests
+ Version 46.2 (Build date: April 27, 2026)         
+ Compiled with NAG Fortran 7.2 on macOS Tahoe 26.4.1 for Apple ARM processors    
+ Copyright (c) 1997-2023 Wei-Yin Loh. All rights reserved.
+ This software is based upon work partially supported by the U.S. Army Research Office,
+ National Science Foundation, National Institutes of Health,
+ Bureau of Labor Statistics, USDA Economic Research Service, and Eli Lilly.
+  
+ This job was started on 11/02/26 at 21:33
+  
+ Poisson regression tree
+ No pruning
+ DSC file: data.dsc
+ Training sample file: data.txt
+ Missing value code: NA
+ Records in data file start on line 2
+ D variable is y
+ Piecewise constant model
+ Number of records in data file: 144
+ Length of longest entry in data file: 2
+ Number of cases with positive D values: 138
+  
+ Summary information for training sample of size 144
+ d=dependent, b=split and fit cat variable using indicator variables,
+ c=split-only categorical, i=fit-only categorical (via indicators),
+ s=split-only numerical, n=split and fit numerical, f=fit-only numerical,
+ m=missing-value flag variable, p=periodic variable, w=weight,
+ z=offset variable
+                                                  #Codes/           
+                                                  Levels/           
+  Column  Name            Minimum      Maximum    Periods   #Missing
+       1  a          c                                  3
+       2  b          c                                  4
+       3  c          c                                  2
+       4  d          c                                  2
+       5  y          d    0.000        10.00    
+  
+ Numbers of N, F, S, and P below exclude constant variables
+      Total  #cases w/   #missing
+     #cases    miss. D  ord. vals   #X-var   #N-var   #F-var   #S-var
+        144          0          0        0        0        0        0
+     #P-var   #M-var   #B-var   #C-var   #I-var
+          0        0        0        4        0
+ No offset variable in data file.
+ Number of cases used for training: 144
+  
+ Nodewise interaction tests on all variables
+ Split values for N and S variables based on exhaustive search
+ Max number of interaction splits: 100
+ Maximum number of split levels: 6
+ Minimum node sample size: 2
+ Ranks of variables and their 1-df chi-squared values at root node
+      1  0.1816E+02   a
+      2  0.3514E+01   c
+      3  0.2352E+01   d
+      4  0.1845E+01   b
+
+  
+ Structure of final tree. Each terminal node is marked with a T.
+  
+ D-mean is mean of y in the node
+ Cases fit give the number of cases used to fit node
+ Deviance is mean residual deviance for all cases in node
+        Node    Total    Cases Matrix    Node       Node    Split          Other
+        label   cases      fit  rank    D-mean    deviance  variable       variables
+           1      144      144     1  3.361E+00  1.323E+00  a 
+           2       48       48     1  2.146E+00  1.034E+00  c 
+           4       24       24     1  1.583E+00  9.600E-01  b 
+           8       12       12     1  1.417E+00  1.143E+00  d 
+          16        6        6     1  1.333E+00  7.430E-01  b 
+          32T       3        3     1  1.000E+00  1.386E+00  - 
+          33T       3        3     1  1.667E+00  2.185E-01  - 
+          17        6        6     1  1.500E+00  1.759E+00  b 
+          34T       3        3     1  1.000E+00  0.000E+00  - 
+          35T       3        3     1  2.000E+00  3.888E+00  - 
+           9       12       12     1  1.750E+00  8.261E-01  b 
+          18        6        6     1  1.667E+00  1.493E+00  d 
+          36T       3        3     1  1.000E+00  0.000E+00  - 
+          37T       3        3     1  2.333E+00  2.910E+00  - 
+          19T       6        6     1  1.833E+00  3.149E-01  - 
+           5       24       24     1  2.708E+00  8.419E-01  b 
+          10        6        6     1  2.167E+00  4.156E-01  d 
+          20T       3        3     1  1.667E+00  2.185E-01  - 
+          21T       3        3     1  2.667E+00  4.711E-01  - 
+          11       18       18     1  2.889E+00  9.633E-01  d 
+          22        9        9     1  2.556E+00  8.042E-01  b 
+          44T       3        3     1  2.000E+00  2.773E+00  - 
+          45        6        6     1  2.833E+00  6.431E-02  b 
+          90T       3        3     1  2.667E+00  1.313E-01  - 
+          91T       3        3     1  3.000E+00  0.000E+00  - 
+          23T       9        9     1  3.222E+00  1.156E+00  - 
+           3       96       96     1  3.969E+00  1.120E+00  a 
+           6       48       48     1  3.604E+00  1.371E+00  c 
+          12       24       24     1  2.875E+00  1.683E+00  d 
+          24       12       12     1  2.583E+00  2.008E+00  b 
+          48T       6        6     1  1.167E+00  1.441E+00  - 
+          49        6        6     1  4.000E+00  1.005E+00  b 
+          98T       3        3     1  3.333E+00  6.896E-01  - 
+          99T       3        3     1  4.667E+00  1.489E+00  - 
+          25       12       12     1  3.167E+00  1.447E+00  b 
+          50        6        6     1  2.333E+00  3.192E-01  b 
+         100T       3        3     1  2.000E+00  5.232E-01  - 
+         101T       3        3     1  2.667E+00  1.313E-01  - 
+          51        6        6     1  4.000E+00  2.331E+00  b 
+         102T       3        3     1  4.000E+00  3.296E+00  - 
+         103T       3        3     1  4.000E+00  2.531E+00  - 
+          13       24       24     1  4.333E+00  8.079E-01  d 
+          26       12       12     1  3.500E+00  5.205E-01  b 
+          52T       6        6     1  3.000E+00  2.718E-01  - 
+          53        6        6     1  4.000E+00  7.013E-01  b 
+         106T       3        3     1  4.000E+00  1.046E+00  - 
+         107T       3        3     1  4.000E+00  7.067E-01  - 
+          27       12       12     1  5.167E+00  8.169E-01  b 
+          54T       6        6     1  4.000E+00  6.672E-01  - 
+          55        6        6     1  6.333E+00  4.922E-01  b 
+         110T       3        3     1  5.667E+00  6.009E-02  - 
+         111T       3        3     1  7.000E+00  9.595E-01  - 
+           7       48       48     1  4.333E+00  8.255E-01  d 
+          14       24       24     1  4.250E+00  8.601E-01  c :b
+          28       12       12     1  3.750E+00  4.524E-01  b 
+          56        6        6     1  3.167E+00  4.938E-02  b 
+         112T       3        3     1  3.000E+00  0.000E+00  - 
+         113T       3        3     1  3.333E+00  9.712E-02  - 
+          57        6        6     1  4.333E+00  7.273E-01  b 
+         114T       3        3     1  4.000E+00  8.451E-01  - 
+         115T       3        3     1  4.667E+00  8.962E-01  - 
+          29       12       12     1  4.750E+00  1.217E+00  b 
+          58T       3        3     1  6.667E+00  1.942E-01  - 
+          59        9        9     1  4.111E+00  1.266E+00  b 
+         118T       3        3     1  3.333E+00  9.712E-02  - 
+         119T       6        6     1  4.500E+00  1.850E+00  b 
+          15       24       24     1  4.417E+00  8.235E-01  c 
+          30       12       12     1  3.750E+00  8.561E-01  b 
+          60T       6        6     1  3.000E+00  1.273E+00  - 
+          61        6        6     1  4.500E+00  2.484E-01  b 
+         122T       3        3     1  4.000E+00  2.527E-01  - 
+         123T       3        3     1  5.000E+00  2.014E-01  - 
+          31T      12       12     1  5.083E+00  6.453E-01  - 
+  
+ Number of terminal nodes of final tree: 37
+ Total number of nodes of final tree: 73
+ Second best split variable (based on curvature test) at root node is c
+  
+ Regression tree:
+ For categorical variable splits, values not in training data go to the right
+  
+ Node 1: a = "P"
+   Node 2: c = "Y"
+     Node 4: b = "A", "B"
+       Node 8: d = "U"
+         Node 16: b = "B"
+           Node 32: y sample mean = 1.0000000
+         Node 16: b /= "B"
+           Node 33: y sample mean = 1.6666667
+       Node 8: d /= "U"
+         Node 17: b = "A"
+           Node 34: y sample mean = 1.0000000
+         Node 17: b /= "A"
+           Node 35: y sample mean = 2.0000000
+     Node 4: b /= "A", "B"
+       Node 9: b = "C"
+         Node 18: d = "U"
+           Node 36: y sample mean = 1.0000000
+         Node 18: d /= "U"
+           Node 37: y sample mean = 2.3333333
+       Node 9: b /= "C"
+         Node 19: y sample mean = 1.8333333
+   Node 2: c /= "Y"
+     Node 5: b = "B"
+       Node 10: d = "V"
+         Node 20: y sample mean = 1.6666667
+       Node 10: d /= "V"
+         Node 21: y sample mean = 2.6666667
+     Node 5: b /= "B"
+       Node 11: d = "V"
+         Node 22: b = "C"
+           Node 44: y sample mean = 2.0000000
+         Node 22: b /= "C"
+           Node 45: b = "D"
+             Node 90: y sample mean = 2.6666667
+           Node 45: b /= "D"
+             Node 91: y sample mean = 3.0000000
+       Node 11: d /= "V"
+         Node 23: y sample mean = 3.2222222
+ Node 1: a /= "P"
+   Node 3: a = "Q"
+     Node 6: c = "Y"
+       Node 12: d = "V"
+         Node 24: b = "A", "B"
+           Node 48: y sample mean = 1.1666667
+         Node 24: b /= "A", "B"
+           Node 49: b = "D"
+             Node 98: y sample mean = 3.3333333
+           Node 49: b /= "D"
+             Node 99: y sample mean = 4.6666667
+       Node 12: d /= "V"
+         Node 25: b = "B", "C"
+           Node 50: b = "B"
+             Node 100: y sample mean = 2.0000000
+           Node 50: b /= "B"
+             Node 101: y sample mean = 2.6666667
+         Node 25: b /= "B", "C"
+           Node 51: b = "A"
+             Node 102: y sample mean = 4.0000000
+           Node 51: b /= "A"
+             Node 103: y sample mean = 4.0000000
+     Node 6: c /= "Y"
+       Node 13: d = "V"
+         Node 26: b = "B", "C"
+           Node 52: y sample mean = 3.0000000
+         Node 26: b /= "B", "C"
+           Node 53: b = "A"
+             Node 106: y sample mean = 4.0000000
+           Node 53: b /= "A"
+             Node 107: y sample mean = 4.0000000
+       Node 13: d /= "V"
+         Node 27: b = "A", "B"
+           Node 54: y sample mean = 4.0000000
+         Node 27: b /= "A", "B"
+           Node 55: b = "C"
+             Node 110: y sample mean = 5.6666667
+           Node 55: b /= "C"
+             Node 111: y sample mean = 7.0000000
+   Node 3: a /= "Q"
+     Node 7: d = "V"
+       Node 14: c = "X"
+         Node 28: b = "A", "C"
+           Node 56: b = "A"
+             Node 112: y sample mean = 3.0000000
+           Node 56: b /= "A"
+             Node 113: y sample mean = 3.3333333
+         Node 28: b /= "A", "C"
+           Node 57: b = "B"
+             Node 114: y sample mean = 4.0000000
+           Node 57: b /= "B"
+             Node 115: y sample mean = 4.6666667
+       Node 14: c /= "X"
+         Node 29: b = "D"
+           Node 58: y sample mean = 6.6666667
+         Node 29: b /= "D"
+           Node 59: b = "B"
+             Node 118: y sample mean = 3.3333333
+           Node 59: b /= "B"
+             Node 119: y sample mean = 4.5000000
+     Node 7: d /= "V"
+       Node 15: c = "Y"
+         Node 30: b = "A", "B"
+           Node 60: y sample mean = 3.0000000
+         Node 30: b /= "A", "B"
+           Node 61: b = "D"
+             Node 122: y sample mean = 4.0000000
+           Node 61: b /= "D"
+             Node 123: y sample mean = 5.0000000
+       Node 15: c /= "Y"
+         Node 31: y sample mean = 5.0833333
+ 
+ ***************************************************************
+  
+ WARNING: p-values below not adjusted for split search. For a bootstrap solution see:
+  
+ 1. Loh et al. (2016), "Identification of subgroups with differential treatment effects
+ for longitudinal and multiresponse variables", Statistics in Medicine, v.35, 4837-4855.
+  
+ 2. Loh et al. (2019), "Subgroups from regression trees with adjustment for prognostic
+ effects and post-selection inference", Statistics in Medicine, v.38, 545-557.
+  
+ 3. Loh and Zhou (2020), "The GUIDE approach to subgroup identification",
+ in "Design and Analysis of Subgroups with Biopharmaceutical Applications", Springer, pp.147-165.
+  
+Node 1: Intermediate node
+ A case goes into Node 2 if a = "P"
+ a mode = "P"
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.212        26.67        0.000    
+ Predicted mean = 3.3611111
+ ----------------------------
+Node 2: Intermediate node
+ A case goes into Node 4 if c = "Y"
+ c mode = "X"
+ ----------------------------
+Node 4: Intermediate node
+ A case goes into Node 8 if b = "A", "B"
+ b mode = "A"
+ ----------------------------
+Node 8: Intermediate node
+ A case goes into Node 16 if d = "U"
+ d mode = "U"
+ ----------------------------
+Node 16: Intermediate node
+ A case goes into Node 32 if b = "B"
+ b mode = "A"
+ ----------------------------
+Node 32: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      0.000        0.000        1.000    
+ Predicted mean = 1.0000000
+ ----------------------------
+Node 33: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.5108        1.142       0.3717    
+ Predicted mean = 1.6666667
+ ----------------------------
+Node 17: Intermediate node
+ A case goes into Node 34 if b = "A"
+ b mode = "A"
+ ----------------------------
+Node 34: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      0.000        0.000        1.000    
+ Predicted mean = 1.0000000
+ ----------------------------
+Node 35: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.6931        1.698       0.2316    
+ Predicted mean = 2.0000000
+ ----------------------------
+Node 9: Intermediate node
+ A case goes into Node 18 if b = "C"
+ b mode = "C"
+ ----------------------------
+Node 18: Intermediate node
+ A case goes into Node 36 if d = "U"
+ d mode = "U"
+ ----------------------------
+Node 36: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      0.000        0.000        1.000    
+ Predicted mean = 1.0000000
+ ----------------------------
+Node 37: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.8473        2.242       0.1542    
+ Predicted mean = 2.3333333
+ ----------------------------
+Node 19: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.6061        2.010       0.1006    
+ Predicted mean = 1.8333333
+ ----------------------------
+Node 5: Intermediate node
+ A case goes into Node 10 if b = "B"
+ b mode = "A"
+ ----------------------------
+Node 10: Intermediate node
+ A case goes into Node 20 if d = "V"
+ d mode = "U"
+ ----------------------------
+Node 20: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.5108        1.142       0.3717    
+ Predicted mean = 1.6666667
+ ----------------------------
+Node 21: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.9808        2.774       0.1091    
+ Predicted mean = 2.6666667
+ ----------------------------
+Node 11: Intermediate node
+ A case goes into Node 22 if d = "V"
+ d mode = "U"
+ ----------------------------
+Node 22: Intermediate node
+ A case goes into Node 44 if b = "C"
+ b mode = "A"
+ ----------------------------
+Node 44: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.6931        1.698       0.2316    
+ Predicted mean = 2.0000000
+ ----------------------------
+Node 45: Intermediate node
+ A case goes into Node 90 if b = "D"
+ b mode = "A"
+ ----------------------------
+Node 90: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.9808        2.774       0.1091    
+ Predicted mean = 2.6666667
+ ----------------------------
+Node 91: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.099        3.296       0.8103E-01
+ Predicted mean = 3.0000000
+ ----------------------------
+Node 23: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.170        6.301       0.2325E-03
+ Predicted mean = 3.2222222
+ ----------------------------
+Node 3: Intermediate node
+ A case goes into Node 6 if a = "Q"
+ a mode = "Q"
+ ----------------------------
+Node 6: Intermediate node
+ A case goes into Node 12 if c = "Y"
+ c mode = "X"
+ ----------------------------
+Node 12: Intermediate node
+ A case goes into Node 24 if d = "V"
+ d mode = "U"
+ ----------------------------
+Node 24: Intermediate node
+ A case goes into Node 48 if b = "A", "B"
+ b mode = "A"
+ ----------------------------
+Node 48: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.1542       0.4078       0.7003    
+ Predicted mean = 1.1666667
+ ----------------------------
+Node 49: Intermediate node
+ A case goes into Node 98 if b = "D"
+ b mode = "C"
+ ----------------------------
+Node 98: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.204        3.807       0.6258E-01
+ Predicted mean = 3.3333333
+ ----------------------------
+Node 99: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.540        5.764       0.2881E-01
+ Predicted mean = 4.6666667
+ ----------------------------
+Node 25: Intermediate node
+ A case goes into Node 50 if b = "B", "C"
+ b mode = "A"
+ ----------------------------
+Node 50: Intermediate node
+ A case goes into Node 100 if b = "B"
+ b mode = "B"
+ ----------------------------
+Node 100: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.6931        1.698       0.2316    
+ Predicted mean = 2.0000000
+ ----------------------------
+Node 101: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant     0.9808        2.774       0.1091    
+ Predicted mean = 2.6666667
+ ----------------------------
+Node 51: Intermediate node
+ A case goes into Node 102 if b = "A"
+ b mode = "A"
+ ----------------------------
+Node 102: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.386        4.802       0.4073E-01
+ Predicted mean = 4.0000000
+ ----------------------------
+Node 103: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.386        4.802       0.4073E-01
+ Predicted mean = 4.0000000
+ ----------------------------
+Node 13: Intermediate node
+ A case goes into Node 26 if d = "V"
+ d mode = "U"
+ ----------------------------
+Node 26: Intermediate node
+ A case goes into Node 52 if b = "B", "C"
+ b mode = "A"
+ ----------------------------
+Node 52: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.099        4.661       0.5527E-02
+ Predicted mean = 3.0000000
+ ----------------------------
+Node 53: Intermediate node
+ A case goes into Node 106 if b = "A"
+ b mode = "A"
+ ----------------------------
+Node 106: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.386        4.802       0.4073E-01
+ Predicted mean = 4.0000000
+ ----------------------------
+Node 107: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.386        4.802       0.4073E-01
+ Predicted mean = 4.0000000
+ ----------------------------
+Node 27: Intermediate node
+ A case goes into Node 54 if b = "A", "B"
+ b mode = "A"
+ ----------------------------
+Node 54: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.386        6.791       0.1053E-02
+ Predicted mean = 4.0000000
+ ----------------------------
+Node 55: Intermediate node
+ A case goes into Node 110 if b = "C"
+ b mode = "C"
+ ----------------------------
+Node 110: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.735        7.152       0.1899E-01
+ Predicted mean = 5.6666667
+ ----------------------------
+Node 111: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.946        8.917       0.1234E-01
+ Predicted mean = 7.0000000
+ ----------------------------
+Node 7: Intermediate node
+ A case goes into Node 14 if d = "V"
+ d mode = "U"
+ ----------------------------
+Node 14: Intermediate node
+ A case goes into Node 28 if c = "X"
+ c mode = "X"
+ ----------------------------
+Node 28: Intermediate node
+ A case goes into Node 56 if b = "A", "C"
+ b mode = "A"
+ ----------------------------
+Node 56: Intermediate node
+ A case goes into Node 112 if b = "A"
+ b mode = "A"
+ ----------------------------
+Node 112: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.099        3.296       0.8103E-01
+ Predicted mean = 3.0000000
+ ----------------------------
+Node 113: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.204        3.807       0.6258E-01
+ Predicted mean = 3.3333333
+ ----------------------------
+Node 57: Intermediate node
+ A case goes into Node 114 if b = "B"
+ b mode = "B"
+ ----------------------------
+Node 114: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.386        4.802       0.4073E-01
+ Predicted mean = 4.0000000
+ ----------------------------
+Node 115: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.540        5.764       0.2881E-01
+ Predicted mean = 4.6666667
+ ----------------------------
+Node 29: Intermediate node
+ A case goes into Node 58 if b = "D"
+ b mode = "A"
+ ----------------------------
+Node 58: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.897        8.484       0.1361E-01
+ Predicted mean = 6.6666667
+ ----------------------------
+Node 59: Intermediate node
+ A case goes into Node 118 if b = "B"
+ b mode = "A"
+ ----------------------------
+Node 118: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.204        3.807       0.6258E-01
+ Predicted mean = 3.3333333
+ ----------------------------
+Node 119: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.504        7.815       0.5498E-03
+ Predicted mean = 4.5000000
+ ----------------------------
+Node 15: Intermediate node
+ A case goes into Node 30 if c = "Y"
+ c mode = "X"
+ ----------------------------
+Node 30: Intermediate node
+ A case goes into Node 60 if b = "A", "B"
+ b mode = "A"
+ ----------------------------
+Node 60: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.099        4.661       0.5527E-02
+ Predicted mean = 3.0000000
+ ----------------------------
+Node 61: Intermediate node
+ A case goes into Node 122 if b = "D"
+ b mode = "C"
+ ----------------------------
+Node 122: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.386        4.802       0.4073E-01
+ Predicted mean = 4.0000000
+ ----------------------------
+Node 123: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.609        6.233       0.2478E-01
+ Predicted mean = 5.0000000
+ ----------------------------
+Node 31: Terminal node
+ Coefficients of regression function for log mean:
+ Regressor    Coefficient  t-stat      p-value
+ Constant      1.626        12.70       0.6481E-07
+ Predicted mean = 5.0833333
+ ----------------------------
+ Observed and fitted values are stored in predictions.txt
+ Split and fit variable names are stored in splits.txt
+ Elapsed time in seconds: 0.56320E-02

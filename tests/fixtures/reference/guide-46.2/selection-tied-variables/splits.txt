@@ -1,0 +1,4 @@
+         1 c d d        1   "B"
+         2 t s2 s2   t
+         1 c d d        1   "B"
+         3 t s2 s2   t

@@ -54,22 +54,35 @@ def inputs(value, version):
             lines += ["2 (explicit costs)", '"costs.txt"']
         else:
             lines += ["1 (unit costs)"]
-    elif opt["task"]["loss"]["kind"] in ("poisson", "quantile"):
-        # These models have no cutpoint prompt: GUIDE uses its fixed grid.
+    elif (opt["task"]["loss"]["kind"] in ("poisson", "quantile", "dual_quantile")
+          or opt["node_model"]["kind"] == "polynomial"):
+        # These models have no cutpoint prompt: GUIDE uses its cut scan.
         loss = opt["task"]["loss"]
         if kind != "none":
-            raise ValueError("Poisson/quantile reference cases do not prune")
+            raise ValueError("Poisson/quantile/polynomial reference cases do not prune")
         lines += ["2 (regression)"]
-        if loss["kind"] == "poisson":
+        if opt["node_model"]["kind"] == "polynomial":
+            model = opt["node_model"]
+            lines += ["1 (linear)", "1 (least squares)", "2 (best simple polynomial)",
+                      f'{model["degree"]} (degree)', "1 (drop insignificant powers)",
+                      f'{model["alpha"]} (significance)', "0 (no truncation)"]
+        elif loss["kind"] == "poisson":
             lines += ["3 (Poisson)", "3 (constant nodes)"]
+        elif loss["kind"] == "dual_quantile":
+            lines += ["2 (quantile)", "3 (constant nodes)", "2 (two quantiles)",
+                      f'{loss["lower"]} (first quantile probability)',
+                      f'{loss["upper"]} (second quantile probability)']
         else:
             lines += ["2 (quantile)", "3 (constant nodes)", "1 (one quantile)",
                       f'{loss["probability"]} (quantile probability)']
         lines += ["1 (interaction tests)"] + pruning_input + ['"data.dsc"']
         lines += ["2 (explicit depth)", str(opt["max_depth"]),
                   "2 (explicit minimum node size)", "2", "0 (no LaTeX)",
-                  "3 (store splits)", '"splits.txt"', "2 (store predictions)",
-                  '"predictions.txt"', "1 (skip R export)", "1 (root variable rank)"]
+                  "3 (store splits)", '"splits.txt"']
+        if opt["node_model"]["kind"] == "polynomial":
+            lines += ["2 (store regressors)", '"regressors.txt"']
+        lines += ["2 (store predictions)", '"predictions.txt"', "1 (skip R export)",
+                  "1 (root variable rank)"]
         files["input.txt"] = "\n".join(lines) + "\n"
         files["dataset.json"] = json.dumps(value["dataset"], indent=2) + "\n"
         files["options.json"] = json.dumps(opt, indent=2) + "\n"
@@ -114,12 +127,15 @@ def parse_result(stdout, files, expected_version, value):
         if actual != [str(expected)]:
             raise ValueError(f"effective {label} does not match the requested setting")
     lines = [shlex.split(s) for s in files["predictions.txt"].splitlines() if s.strip()]
-    if not lines or lines[0][:4] != ["train", "node", "observed", "predicted"]:
+    dual = not value["classification"] and value["options"]["task"]["loss"]["kind"] == "dual_quantile"
+    expected_header = (["train", "node", "observed", "lowerquantile", "upperquantile"] if dual
+                       else ["train", "node", "observed", "predicted"])
+    if not lines or lines[0][:len(expected_header)] != expected_header:
         raise ValueError("unexpected prediction header")
     if len(lines) != len(value["dataset"]["rows"]) + 1:
         raise ValueError("unexpected prediction count")
     classes = sorted(set(value["dataset"]["targets"])) if value["classification"] else []
-    if lines[0][4:] != [f"P({c})" for c in classes]:
+    if lines[0][len(expected_header):] != [f"P({c})" for c in classes]:
         raise ValueError("unexpected probability columns")
     predictions, observed, node_ids, probabilities = [], [], [], []
     # With an exposure, GUIDE reports Poisson observations and predictions as
@@ -133,8 +149,13 @@ def parse_result(stdout, files, expected_version, value):
         if obs != expected_obs and not (exposure and abs(obs - expected_obs) <= 1e-5 * max(1, abs(expected_obs))):
             raise ValueError("observed response does not match the input row")
         observed.append(obs)
-        predictions.append(row[3] if classes else float(row[3]))
         node_ids.append(int(row[1]))
+        if dual:
+            predictions.append([float(row[3]), float(row[4])])
+            if not all(math.isfinite(x) for x in predictions[-1]):
+                raise ValueError("nonfinite prediction")
+            continue
+        predictions.append(row[3] if classes else float(row[3]))
         if classes:
             p = list(map(float, row[4:]))
             if any(not math.isfinite(x) or x < 0 or x > 1 for x in p) or abs(sum(p) - 1) > 2e-5:
