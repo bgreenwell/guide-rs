@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+### Changed
+
+- Refitting can give different trees from 0.2.x in every family; models saved by 0.2.x load and predict as before
+
 ### Fixed
 
 - Quantile, two-quantile, Poisson and polynomial trees choose numeric cuts as GUIDE does on tied values and when a numeric variable has missing values anywhere in the data
