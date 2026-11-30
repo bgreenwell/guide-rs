@@ -20,8 +20,9 @@ CASES = [
 ]
 
 
-def test_every_family_of_the_first_release_is_frozen():
-    assert sum(release.name == "0.2.0" for release, _, _ in CASES) == 19
+@pytest.mark.parametrize("version", ["0.2.0", "0.3.0"])
+def test_every_family_of_each_frozen_release_is_present(version):
+    assert sum(release.name == version for release, _, _ in CASES) == 19
 
 
 @pytest.mark.parametrize(
