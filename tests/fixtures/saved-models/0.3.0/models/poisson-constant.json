@@ -1,0 +1,457 @@
+{
+  "format_version": 1,
+  "algorithm_version": "guide-rs-0.1-experimental-reference29",
+  "schema": [
+    {
+      "name": "x0",
+      "feature_type": {
+        "kind": "numeric"
+      },
+      "role": "split"
+    },
+    {
+      "name": "x1",
+      "feature_type": {
+        "kind": "numeric"
+      },
+      "role": "split"
+    }
+  ],
+  "classes": [],
+  "options": {
+    "task": {
+      "kind": "regression",
+      "loss": {
+        "kind": "poisson"
+      }
+    },
+    "node_model": {
+      "kind": "constant"
+    },
+    "max_depth": 3,
+    "min_samples_leaf": 5,
+    "min_gain": 1e-12,
+    "interactions": true,
+    "linear_splits": false,
+    "significance_level": 0.1,
+    "max_split_candidates": 100,
+    "pruning": {
+      "kind": "none"
+    },
+    "seed": 0,
+    "class_priors": null,
+    "class_costs": null,
+    "mtry": null
+  },
+  "input": null,
+  "requires_exposure": false,
+  "ensemble": null,
+  "trees": [
+    {
+      "root": {
+        "id": 0,
+        "sample_count": 160,
+        "weight_sum": 160.0,
+        "risk": 1.761949132001845,
+        "impurity": 281.9118611202952,
+        "model": {
+          "kind": "constant",
+          "value": 2.375000000000006
+        },
+        "diagnostics": [
+          {
+            "feature": 0,
+            "chi_square": 4.477172312223859,
+            "degrees_of_freedom": 3,
+            "p_value": 0.21433552540609144,
+            "importance_p_value": 0.21433552540609144,
+            "log_p_value": -1.5402126160648113,
+            "importance_log_p_value": -1.5402126160648113,
+            "interaction_with": null
+          },
+          {
+            "feature": 1,
+            "chi_square": 0.6011241020708727,
+            "degrees_of_freedom": 3,
+            "p_value": 0.896174987688883,
+            "importance_p_value": 0.896174987688883,
+            "log_p_value": -0.10961958631561262,
+            "importance_log_p_value": -0.10961958631561262,
+            "interaction_with": null
+          }
+        ],
+        "split": {
+          "kind": "numeric",
+          "feature": 0,
+          "threshold": -0.5010251005047731,
+          "missing_left": false
+        },
+        "left": {
+          "id": 1,
+          "sample_count": 50,
+          "weight_sum": 50.0,
+          "risk": 0.40244501665388455,
+          "impurity": 64.39120266462153,
+          "model": {
+            "kind": "constant",
+            "value": 1.7999999999999992
+          },
+          "diagnostics": [
+            {
+              "feature": 0,
+              "chi_square": 0.11764705882352941,
+              "degrees_of_freedom": 2,
+              "p_value": 0.9428731438548749,
+              "importance_p_value": 0.9428731438548749,
+              "log_p_value": -0.058823529411764774,
+              "importance_log_p_value": -0.058823529411764774,
+              "interaction_with": null
+            },
+            {
+              "feature": 1,
+              "chi_square": 0.24347826086956523,
+              "degrees_of_freedom": 2,
+              "p_value": 0.8853793068937603,
+              "importance_p_value": 0.8853793068937603,
+              "log_p_value": -0.12173913043478272,
+              "importance_log_p_value": -0.12173913043478272,
+              "interaction_with": null
+            }
+          ],
+          "split": {
+            "kind": "numeric",
+            "feature": 1,
+            "threshold": 2.947352426767509,
+            "missing_left": true
+          },
+          "left": {
+            "id": 2,
+            "sample_count": 16,
+            "weight_sum": 16.0,
+            "risk": 0.2164146294905107,
+            "impurity": 34.626340718481714,
+            "model": {
+              "kind": "constant",
+              "value": 1.4375
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 1.0666666666666667,
+                "degrees_of_freedom": 2,
+                "p_value": 0.5866462195100315,
+                "importance_p_value": 0.5866462195100315,
+                "log_p_value": -0.5333333333333339,
+                "importance_log_p_value": -0.5333333333333339,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 4.4799999999999995,
+                "degrees_of_freedom": 2,
+                "p_value": 0.10645850437925294,
+                "importance_p_value": 0.10645850437925294,
+                "log_p_value": -2.239999999999999,
+                "importance_log_p_value": -2.239999999999999,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 1,
+              "threshold": 1.2414051165084017,
+              "missing_left": true
+            },
+            "left": {
+              "id": 3,
+              "sample_count": 10,
+              "weight_sum": 10.0,
+              "risk": 0.10392418482602986,
+              "impurity": 16.627869572164776,
+              "model": {
+                "kind": "constant",
+                "value": 2.2000000000000006
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 4,
+              "sample_count": 6,
+              "weight_sum": 6.0,
+              "risk": 0.02239699336535069,
+              "impurity": 3.5835189384561104,
+              "model": {
+                "kind": "constant",
+                "value": 0.16666666666666669
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "id": 5,
+            "sample_count": 34,
+            "weight_sum": 34.0,
+            "risk": 0.17485192636866506,
+            "impurity": 27.97630821898641,
+            "model": {
+              "kind": "constant",
+              "value": 1.9705882352941178
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 0.4446570972886761,
+                "degrees_of_freedom": 2,
+                "p_value": 0.8006522678998325,
+                "importance_p_value": 0.8006522678998325,
+                "log_p_value": -0.22232854864433826,
+                "importance_log_p_value": -0.22232854864433826,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 1.0592238171185542,
+                "degrees_of_freedom": 2,
+                "p_value": 0.5888334465611478,
+                "importance_p_value": 0.5888334465611478,
+                "log_p_value": -0.5296119085592774,
+                "importance_log_p_value": -0.5296119085592774,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 1,
+              "threshold": 4.475136218008959,
+              "missing_left": false
+            },
+            "left": {
+              "id": 6,
+              "sample_count": 7,
+              "weight_sum": 7.0,
+              "risk": 0.024502337136561886,
+              "impurity": 3.9203739418499017,
+              "model": {
+                "kind": "constant",
+                "value": 2.8571428571428577
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 7,
+              "sample_count": 27,
+              "weight_sum": 27.0,
+              "risk": 0.13033963025421663,
+              "impurity": 20.854340840674663,
+              "model": {
+                "kind": "constant",
+                "value": 1.7407407407407418
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        "right": {
+          "id": 8,
+          "sample_count": 110,
+          "weight_sum": 110.0,
+          "risk": 1.2929049255875742,
+          "impurity": 206.86478809401186,
+          "model": {
+            "kind": "constant",
+            "value": 2.6363636363636433
+          },
+          "diagnostics": [
+            {
+              "feature": 0,
+              "chi_square": 0.8384535182795472,
+              "degrees_of_freedom": 3,
+              "p_value": 0.8402490532071202,
+              "importance_p_value": 0.8402490532071202,
+              "log_p_value": -0.17405693917658077,
+              "importance_log_p_value": -0.17405693917658077,
+              "interaction_with": null
+            },
+            {
+              "feature": 1,
+              "chi_square": 0.45821607331457165,
+              "degrees_of_freedom": 3,
+              "p_value": 0.9279704437826141,
+              "importance_p_value": 0.9279704437826141,
+              "log_p_value": -0.07475539607532163,
+              "importance_log_p_value": -0.07475539607532163,
+              "interaction_with": null
+            }
+          ],
+          "split": {
+            "kind": "numeric",
+            "feature": 0,
+            "threshold": 0.34871901861117993,
+            "missing_left": false
+          },
+          "left": {
+            "id": 9,
+            "sample_count": 45,
+            "weight_sum": 45.0,
+            "risk": 0.49937776654088883,
+            "impurity": 79.90044264654222,
+            "model": {
+              "kind": "constant",
+              "value": 3.133333333333332
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 1.6071428571428572,
+                "degrees_of_freedom": 2,
+                "p_value": 0.4477270800267894,
+                "importance_p_value": 0.4477270800267894,
+                "log_p_value": -0.8035714285714296,
+                "importance_log_p_value": -0.8035714285714296,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 0.8035714285714286,
+                "degrees_of_freedom": 2,
+                "p_value": 0.6691241140676291,
+                "importance_p_value": 0.6691241140676291,
+                "log_p_value": -0.40178571428571463,
+                "importance_log_p_value": -0.40178571428571463,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 0,
+              "threshold": -0.26563092047039705,
+              "missing_left": false
+            },
+            "left": {
+              "id": 10,
+              "sample_count": 17,
+              "weight_sum": 17.0,
+              "risk": 0.13669421629693976,
+              "impurity": 21.871074607510362,
+              "model": {
+                "kind": "constant",
+                "value": 2.235294117647059
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 11,
+              "sample_count": 28,
+              "weight_sum": 28.0,
+              "risk": 0.31655286587687037,
+              "impurity": 50.64845854029926,
+              "model": {
+                "kind": "constant",
+                "value": 3.6785714285714297
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "id": 12,
+            "sample_count": 65,
+            "weight_sum": 65.0,
+            "risk": 0.7496038056394361,
+            "impurity": 119.93660890230977,
+            "model": {
+              "kind": "constant",
+              "value": 2.292307692307696
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 2.184191176470588,
+                "degrees_of_freedom": 3,
+                "p_value": 0.5350689253110228,
+                "importance_p_value": 0.5350689253110228,
+                "log_p_value": -0.625359708027254,
+                "importance_log_p_value": -0.625359708027254,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 3.9487499999999995,
+                "degrees_of_freedom": 3,
+                "p_value": 0.2670516480295495,
+                "importance_p_value": 0.2670516480295495,
+                "log_p_value": -1.3203132009757461,
+                "importance_log_p_value": -1.3203132009757461,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 1,
+              "threshold": 1.9911117354150454,
+              "missing_left": true
+            },
+            "left": {
+              "id": 13,
+              "sample_count": 25,
+              "weight_sum": 25.0,
+              "risk": 0.32380573734702345,
+              "impurity": 51.80891797552375,
+              "model": {
+                "kind": "constant",
+                "value": 1.9199999999999995
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 14,
+              "sample_count": 40,
+              "weight_sum": 40.0,
+              "risk": 0.4100773196181467,
+              "impurity": 65.61237113890347,
+              "model": {
+                "kind": "constant",
+                "value": 2.5249999999999986
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "report": {
+    "training_rows": 160,
+    "excluded_rows": 0,
+    "unpruned_leaves": 8,
+    "fitted_leaves": 8,
+    "selected_alpha": 0.0,
+    "pruning_scores": [],
+    "out_of_bag_loss": null,
+    "out_of_bag_rows": 0,
+    "warnings": []
+  }
+}
