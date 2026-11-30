@@ -1,0 +1,162 @@
+             GGG   U   U  I  DDDD   EEEE
+            G   G  U   U  I  D   D  E
+            G      U   U  I  D   D  E
+            G  GG  U   U  I  D   D  EEE
+            G   G  U   U  I  D   D  E
+            G   G  U   U  I  D   D  E
+             GGG    UUU   I  DDDD   EEEE
+   
+ GUIDE Classification and Regression Trees and Forests
+ Version 46.2 (Build date: April 27, 2026)         
+ Compiled with NAG Fortran 7.2 on macOS Tahoe 26.4.1 for Apple ARM processors    
+ Copyright (c) 1997-2023 Wei-Yin Loh. All rights reserved.
+ This software is based upon work partially supported by the U.S. Army Research Office,
+ National Science Foundation, National Institutes of Health,
+ Bureau of Labor Statistics, USDA Economic Research Service, and Eli Lilly.
+  
+ This job was started on 11/02/26 at 21:22
+  
+ Quantile regression tree with quantile probability 0.5000
+ No pruning
+ DSC file: data.dsc
+ Training sample file: data.txt
+ Missing value code: NA
+ Records in data file start on line 2
+ D variable is y
+ Piecewise constant model
+ Number of records in data file: 144
+ Length of longest entry in data file: 7
+  
+ Summary information for training sample of size 144
+ d=dependent, b=split and fit cat variable using indicator variables,
+ c=split-only categorical, i=fit-only categorical (via indicators),
+ s=split-only numerical, n=split and fit numerical, f=fit-only numerical,
+ m=missing-value flag variable, p=periodic variable, w=weight
+                                                  #Codes/           
+                                                  Levels/           
+  Column  Name            Minimum      Maximum    Periods   #Missing
+       1  c          c                                  8
+       2  y          d   0.5400E-02    63.84    
+  
+ Numbers of N, F, S, and P below exclude constant variables
+      Total  #cases w/   #missing
+     #cases    miss. D  ord. vals   #X-var   #N-var   #F-var   #S-var
+        144          0          0        0        0        0        0
+     #P-var   #M-var   #B-var   #C-var   #I-var
+          0        0        0        1        0
+ Number of cases used for training: 144
+  
+ Nodewise interaction tests on all variables
+ Split values for N and S variables based on exhaustive search
+ Max number of interaction splits: 100
+ Maximum number of split levels: 3
+ Minimum node sample size: 2
+  
+ Structure of final tree. Each terminal node is marked with a T.
+  
+ D-quant is quantile of y in the node
+ Cases fit give the number of cases used to fit node
+        Node    Total    Cases Matrix    Node    Split          Other
+        label   cases      fit  rank    D-quant  variable       variables
+           1      144      144     1  2.013E+00  c 
+           2       69       69     1  3.958E+00  c 
+           4T      30       30     1  2.951E+00  - 
+           5       39       39     1  5.936E+00  c 
+          10T      30       30     1  5.885E+00  - 
+          11T       9        9     1  9.281E+00  - 
+           3       75       75     1  1.645E-01  c 
+           6       37       37     1  1.095E-01  c 
+          12T      19       19     1  7.690E-02  - 
+          13T      18       18     1  1.552E-01  - 
+           7       38       38     1  1.056E+00  c 
+          14T       5        5     1  1.411E+00  - 
+          15T      33       33     1  1.038E+00  c 
+  
+ Number of terminal nodes of final tree: 7
+ Total number of nodes of final tree: 13
+  
+ Regression tree:
+ For categorical variable splits, values not in training data go to the right
+  
+ Node 1: c = "L00", "L03", "L07"
+   Node 2: c = "L03"
+     Node 4: y sample quantile = 2.9511500
+   Node 2: c /= "L03"
+     Node 5: c = "L00"
+       Node 10: y sample quantile = 5.8845500
+     Node 5: c /= "L00"
+       Node 11: y sample quantile = 9.2807000
+ Node 1: c /= "L00", "L03", "L07"
+   Node 3: c = "L02", "L05"
+     Node 6: c = "L02"
+       Node 12: y sample quantile = 0.76900000E-01
+     Node 6: c /= "L02"
+       Node 13: y sample quantile = 0.15515000
+   Node 3: c /= "L02", "L05"
+     Node 7: c = "L01"
+       Node 14: y sample quantile = 1.4114000
+     Node 7: c /= "L01"
+       Node 15: y sample quantile = 1.0379000
+ 
+ ***************************************************************
+  
+ WARNING: p-values below not adjusted for split search. For a bootstrap solution see:
+  
+ 1. Loh et al. (2016), "Identification of subgroups with differential treatment effects
+ for longitudinal and multiresponse variables", Statistics in Medicine, v.35, 4837-4855.
+  
+ 2. Loh et al. (2019), "Subgroups from regression trees with adjustment for prognostic
+ effects and post-selection inference", Statistics in Medicine, v.38, 545-557.
+  
+ 3. Loh and Zhou (2020), "The GUIDE approach to subgroup identification",
+ in "Design and Analysis of Subgroups with Biopharmaceutical Applications", Springer, pp.147-165.
+  
+Node 1: Intermediate node
+ A case goes into Node 2 if c = "L00", "L03", "L07"
+ c mode = "L00"
+ Predicted quantile = 2.01255
+ ----------------------------
+Node 2: Intermediate node
+ A case goes into Node 4 if c = "L03"
+ c mode = "L00"
+ ----------------------------
+Node 4: Terminal node
+ Predicted quantile = 2.95115
+ ----------------------------
+Node 5: Intermediate node
+ A case goes into Node 10 if c = "L00"
+ c mode = "L00"
+ ----------------------------
+Node 10: Terminal node
+ Predicted quantile = 5.88455
+ ----------------------------
+Node 11: Terminal node
+ Predicted quantile = 9.28070
+ ----------------------------
+Node 3: Intermediate node
+ A case goes into Node 6 if c = "L02", "L05"
+ c mode = "L06"
+ ----------------------------
+Node 6: Intermediate node
+ A case goes into Node 12 if c = "L02"
+ c mode = "L02"
+ ----------------------------
+Node 12: Terminal node
+ Predicted quantile = 0.769000E-01
+ ----------------------------
+Node 13: Terminal node
+ Predicted quantile = 0.155150
+ ----------------------------
+Node 7: Intermediate node
+ A case goes into Node 14 if c = "L01"
+ c mode = "L06"
+ ----------------------------
+Node 14: Terminal node
+ Predicted quantile = 1.41140
+ ----------------------------
+Node 15: Terminal node
+ Predicted quantile = 1.03790
+ ----------------------------
+ Observed and fitted values are stored in predictions.txt
+ Split and fit variable names are stored in splits.txt
+ Elapsed time in seconds: 0.45040E-02

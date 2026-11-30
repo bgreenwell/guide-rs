@@ -6,13 +6,13 @@ import random
 
 
 def case(name, classification, features, rows, targets, *, weights=None,
-         priors=None, costs=None, depth=2, loss=None, offsets=None):
-    schema = [{"name": n, "feature_type": {"kind": k}, "role": "split"}
-              for n, k in features]
+         priors=None, costs=None, depth=2, loss=None, offsets=None, node_model=None):
+    schema = [{"name": f[0], "feature_type": {"kind": f[1]},
+               "role": f[2] if len(f) > 2 else "split"} for f in features]
     options = {
         "task": {"kind": "classification"} if classification else
                 {"kind": "regression", "loss": loss or {"kind": "squared_error"}},
-        "node_model": {"kind": "constant"}, "max_depth": depth,
+        "node_model": node_model or {"kind": "constant"}, "max_depth": depth,
         "min_samples_leaf": 2, "min_gain": 0.0, "interactions": True,
         "linear_splits": False, "significance_level": 0.1,
         "max_split_candidates": 0, "pruning": {"kind": "none"},
@@ -333,15 +333,144 @@ GLM_TREE_CASES = [
 ]
 
 
+def categorical_search_cases():
+    """GUIDE's categorical search and variable ranking by family: quantile, two-quantile,
+    Poisson and polynomial trees, with ties, weights and missing levels."""
+    result = {}
+    rng = random.Random(2911)
+    def add(name, features, rows, targets, loss=None, **kwargs):
+        result[name] = case(name, False, features, rows, targets, loss=loss, **kwargs)
+    def groups(k, low=4, high=30):
+        """Row labels with level-specific location and spread, shuffled."""
+        rows = []
+        for j in range(k):
+            location, spread = rng.gauss(0, 1), rng.choice([0.3, 1.0, 2.0])
+            for _ in range(rng.randint(low, high)):
+                rows.append((f"L{j:02d}", math.exp(location + spread * rng.gauss(0, 1))))
+        rng.shuffle(rows)
+        return rows
+    def printed(y):
+        """Rounded to the five significant digits native prints, so it reads back exactly."""
+        return float(f"{y:.5g}")
+    level = [("c", "categorical")]
+    upper = {"kind": "quantile", "probability": 0.75}
+    dual = {"kind": "dual_quantile", "lower": 0.25, "upper": 0.75}
+    poisson = {"kind": "poisson"}
+
+    # Quantile trees sort levels by their weighted quantiles; missing is a level.
+    data = groups(14)
+    rows = [[None if rng.random() < 0.1 else a] for a, _ in data]
+    add("quantile-levels-weights-missing", level, rows, [printed(y) for _, y in data], upper,
+        weights=[round(rng.uniform(1, 50), 2) for _ in data])
+    data = groups(14)
+    add("quantile-levels-tied", level, [[a] for a, _ in data], [round(y) for _, y in data], upper)
+    data = groups(8)
+    add("quantile-levels-depth-3", level, [[a] for a, _ in data], [round(y, 4) for _, y in data],
+        {"kind": "quantile", "probability": 0.5}, depth=3)
+
+    # Two-quantile trees cut on the low class's Gini; classes also drive selection.
+    data = groups(14)
+    add("dual-levels", level, [[a] for a, _ in data], [printed(y) for _, y in data], dual)
+    data = groups(14)
+    rows = [[None if rng.random() < 0.1 else a] for a, _ in data]
+    add("dual-levels-weights-missing", level, rows, [printed(y) for _, y in data], dual,
+        weights=[round(rng.uniform(1, 50), 2) for _ in data])
+    data = groups(10)
+    add("dual-levels-tied", level, [[a] for a, _ in data], [round(y) for _, y in data], dual)
+    data = groups(10)
+    add("dual-levels-asymmetric", level, [[a] for a, _ in data], [round(y) for _, y in data],
+        {"kind": "dual_quantile", "lower": 0.1, "upper": 0.6})
+
+    # Poisson selection uses the bias-corrected Anscombe residual, tied rates follow
+    # GUIDE's sort, and deep nodes stop unless interaction tests ran.
+    rows, targets = [], []
+    for a in "PQR":
+        for b in "ABCDE":
+            for c in "XY":
+                for _ in range(5):
+                    rate = 0.8 + ("PQR".index(a)) + 0.5 * ("ABCDE".index(b) % 3) + (0.6 if c == "X" else 0)
+                    rows.append([a, b, c])
+                    targets.append(sum(1 for _ in range(20) if rng.random() < rate / 20))
+    add("poisson-factorial-depth-6", [("a", "categorical"), ("b", "categorical"), ("c", "categorical")],
+        rows, targets, poisson, depth=6)
+    data = groups(9)
+    add("poisson-levels-offset", level, [[a] for a, _ in data],
+        [sum(1 for _ in range(30) if rng.random() < min(y, 25) / 30) for _, y in data], poisson,
+        offsets=[round(rng.uniform(0.5, 4), 3) for _ in data])
+
+    # Exactly tied variables end up in the order of GUIDE's unstable sort.
+    signal = [rng.random() for _ in range(160)]
+    rows = [[round(rng.random(), 4), round(s, 4), "PQ"[int(rng.random() < 0.5)], round(s, 4),
+             7, round(s, 4), "A" if s > 0.5 else "B"] for s in signal]
+    targets = [round((2 if s > 0.5 else 0) + rng.gauss(0, 0.3), 4) for s in signal]
+    add("selection-tied-variables",
+        [("a", "numeric"), ("s1", "numeric"), ("c", "categorical"), ("s2", "numeric"),
+         ("k", "numeric"), ("s3", "numeric"), ("d", "categorical")],
+        rows, targets, {"kind": "quantile", "probability": 0.5}, depth=1)
+
+    # Seeds below were chosen so that these fail without the rule they name.
+    # The threshold of the bias-corrected Anscombe residual.
+    seeded = random.Random(3)
+    rows, targets = [], []
+    for _ in range(48):
+        a, b = seeded.choice("PQ"), seeded.choice("XY")
+        rate = 1.4 + 0.5 * "PQ".index(a) + 0.5 * "XY".index(b)
+        rows.append([a, b])
+        targets.append(sum(1 for _ in range(20) if seeded.random() < rate / 20))
+    add("poisson-anscombe-threshold", [("a", "categorical"), ("b", "categorical")], rows, targets,
+        poisson)
+    # Deep nodes stop where interaction tests did not run; a sole variable with a zero
+    # statistic also stops, and node sizes of exactly 2s do not split.
+    seeded = random.Random(1)
+    rows, targets = [], []
+    for a in "PQR":
+        for b in "ABCD":
+            for c in "XY":
+                for d in "UV":
+                    for _ in range(3):
+                        rate = (1 + "PQR".index(a) + 0.5 * "ABCD".index(b) + 0.7 * (c == "X")
+                                + 0.4 * (d == "U"))
+                        rows.append([a, b, c, d])
+                        targets.append(sum(1 for _ in range(30) if seeded.random() < rate / 30))
+    add("poisson-deep-stop", [(name, "categorical") for name in "abcd"], rows, targets, poisson,
+        depth=6)
+    # Three tied variables among twelve, where the sort's winner is not the first.
+    seeded = random.Random(1)
+    signal = [seeded.random() for _ in range(160)]
+    rows = [[round(s, 4) if j in (3, 4, 9) else round(seeded.random(), 4) for j in range(12)]
+            for s in signal]
+    targets = [round((2 if s > 0.5 else 0) + seeded.gauss(0, 0.3), 4) for s in signal]
+    add("selection-tied-twelve-variables", [(f"x{j}", "numeric") for j in range(12)], rows, targets,
+        {"kind": "quantile", "probability": 0.5}, depth=1)
+
+    # Polynomial trees search every subset through 11 levels.
+    polynomial = {"kind": "polynomial", "degree": 1, "alpha": 0.05}
+    def lines(k):
+        rows, targets = [], []
+        for j in range(k):
+            intercept, slope = rng.gauss(0, 2), rng.gauss(0, 2)
+            for _ in range(rng.randint(10, 35)):
+                x = round(rng.gauss(0, 1), 4)
+                rows.append([f"L{j:02d}", x])
+                targets.append(round(intercept + slope * x + rng.gauss(0, 1), 4))
+        return rows, targets
+    with_x = [("c", "categorical"), ("x", "numeric", "fit")]
+    rows, targets = lines(6)
+    add("polynomial-subsets", with_x, rows, targets, node_model=polynomial, depth=1)
+    rows, targets = lines(9)
+    add("polynomial-subsets-depth-2", with_x, rows, targets, node_model=polynomial, depth=2)
+    return result
+
+
 def all_cases():
-    return {**cases(), **pruning_cases(), **glm_cases(), **pair_cases()}
+    return {**cases(), **pruning_cases(), **glm_cases(), **pair_cases(), **categorical_search_cases()}
 
 
 def data_files(value):
     data = value["dataset"]
     names = [f["name"] for f in data["schema"]] + ["y"]
-    codes = ["c" if f["feature_type"]["kind"] == "categorical" else "s"
-             for f in data["schema"]] + ["d"]
+    codes = [{"fit": "f", "both": "n"}.get(f["role"], "s") if f["feature_type"]["kind"] == "numeric"
+             else "c" for f in data["schema"]] + ["d"]
     records = [row + [y] for row, y in zip(data["rows"], data["targets"])]
     if data["weights"]:
         names.append("weight")

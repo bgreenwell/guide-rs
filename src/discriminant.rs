@@ -261,7 +261,7 @@ fn kept_count(p: &[f64]) -> usize {
 /// sorts `x` ascending and permutes `y` alongside. GUIDE ranks columns and
 /// orders cut candidates with it, and since it is not stable, equal keys end
 /// up in its order rather than their original one.
-fn slatec_sort<T: Copy>(x: &mut [f64], y: &mut [T]) {
+pub(crate) fn slatec_sort<T: Copy>(x: &mut [f64], y: &mut [T]) {
     let n = x.len();
     if n <= 1 {
         return;

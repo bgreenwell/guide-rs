@@ -1,0 +1,79 @@
+         1 c a a        1   "R"
+         2 c c c        1   "Y"
+         4 c b b        2   "A" "B"
+         8 c b b        1   "B"
+        16 t NONE NONE   t
+         8 c b b        1   "B"
+        17 t NONE NONE   t
+         4 c b b        2   "A" "B"
+         9 c b b        1   "D"
+        18 t NONE NONE   t
+         9 c b b        1   "D"
+        19 c b b        1   "E"
+        38 t NONE NONE   t
+        19 c b b        1   "E"
+        39 t NONE NONE   t
+         2 c c c        1   "Y"
+         5 c b b        2   "A" "B"
+        10 c b b        1   "A"
+        20 t NONE NONE   t
+        10 c b b        1   "A"
+        21 t NONE NONE   t
+         5 c b b        2   "A" "B"
+        11 c b b        1   "E"
+        22 t NONE NONE   t
+        11 c b b        1   "E"
+        23 c b b        1   "D"
+        46 t NONE NONE   t
+        23 c b b        1   "D"
+        47 t NONE NONE   t
+         1 c a a        1   "R"
+         3 c a a        1   "P"
+         6 c b b        1   "A"
+        12 t NONE NONE   t
+         6 c b b        1   "A"
+        13 c b b        1   "C"
+        26 c c c        1   "Y"
+        52 t NONE NONE   t
+        26 c c c        1   "Y"
+        53 t NONE NONE   t
+        13 c b b        1   "C"
+        27 c c c        1   "X"
+        54 c b b        1   "B"
+       108 t NONE NONE   t
+        54 c b b        1   "B"
+       109 t NONE NONE   t
+        27 c c c        1   "X"
+        55 c b b        1   "D"
+       110 t NONE NONE   t
+        55 c b b        1   "D"
+       111 t NONE NONE   t
+         3 c a a        1   "P"
+         7 c c c        1   "Y"
+        14 c b b        2   "A" "B"
+        28 c b b        1   "A"
+        56 t NONE NONE   t
+        28 c b b        1   "A"
+        57 t NONE NONE   t
+        14 c b b        2   "A" "B"
+        29 c b b        1   "E"
+        58 t NONE NONE   t
+        29 c b b        1   "E"
+        59 c b b        1   "C"
+       118 t NONE NONE   t
+        59 c b b        1   "C"
+       119 t NONE NONE   t
+         7 c c c        1   "Y"
+        15 c b b        2   "B" "D"
+        30 c b b        1   "D"
+        60 t NONE NONE   t
+        30 c b b        1   "D"
+        61 t NONE NONE   t
+        15 c b b        2   "B" "D"
+        31 c b b        1   "E"
+        62 t NONE NONE   t
+        31 c b b        1   "E"
+        63 c b b        1   "C"
+       126 t NONE NONE   t
+        63 c b b        1   "C"
+       127 t NONE NONE   t

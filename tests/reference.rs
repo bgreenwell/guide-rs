@@ -542,7 +542,21 @@ fn compare_core_case(path: &Path) -> std::result::Result<(), String> {
                     }
                 }
             }
-            _ => return Err("unexpected prediction type".into()),
+            Prediction::Quantiles { lower, upper } => {
+                let atol = manifest["tolerances"]["prediction_absolute"]
+                    .as_f64()
+                    .unwrap();
+                let rtol = manifest["tolerances"]["prediction_relative"]
+                    .as_f64()
+                    .unwrap();
+                for (value, wanted) in [lower, upper].into_iter().zip(expected.as_array().unwrap())
+                {
+                    let wanted = wanted.as_f64().unwrap();
+                    if (value - wanted).abs() > atol + rtol * wanted.abs() {
+                        return Err(format!("row {i}: quantile {value}, expected {wanted}"));
+                    }
+                }
+            }
         }
     }
     let restored = FittedModel::from_json(&model.to_json().unwrap()).unwrap();

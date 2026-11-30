@@ -11,6 +11,12 @@ adheres to [Semantic Versioning](https://semver.org/).
 - Quantile, two-quantile, Poisson and polynomial trees choose numeric cuts as GUIDE does on tied values and when a numeric variable has missing values anywhere in the data
 - Quantile, two-quantile and Poisson trees send missing values left at numeric cuts, as GUIDE does
 - Quantile and two-quantile trees score splits counting each row once at the weighted node quantile, as GUIDE does
+- Constant quantile trees choose categorical splits as GUIDE does, sorting levels by their weighted quantiles with missing values as a level
+- Two-quantile trees select variables and categorical splits from GUIDE's three response classes and report node quantiles ignoring weights
+- Poisson trees select variables by the bias-corrected Anscombe residual and order categorical levels by mean count, even with an exposure, as GUIDE does
+- Polynomial least-squares trees search every category subset through 11 levels, as GUIDE does
+- Nodes at depth 4 or below stop as GUIDE does where interaction tests did not run, and a node of exactly twice the minimum size no longer splits
+- Variables whose selection tests tie exactly are chosen in the order of GUIDE's sort instead of column order
 
 ## [0.2.1] - 2026-11-02
 

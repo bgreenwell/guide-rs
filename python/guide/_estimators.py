@@ -607,7 +607,8 @@ default="squared_error"
     Notes
     -----
     With quantile losses, sample weights set each node's quantile, but each row
-    counts once when choosing splits, following GUIDE.
+    counts once when choosing numeric splits, following GUIDE. Two-quantile
+    trees report each node's quantiles ignoring weights.
     """
 
     def __init__(

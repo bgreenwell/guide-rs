@@ -1,0 +1,1075 @@
+{
+  "fixture_format": 2,
+  "case": "poisson-factorial-depth-6",
+  "created_utc": "2026-11-03T02:22:48.233217+00:00",
+  "source_url": "https://pages.stat.wisc.edu/~loh/treeprogs/guide/mac/m1/guide462.zip",
+  "binary_sha256": "5ff05c74d9b6554c460d8d8fdfede07ec46616340e6f48cbcd93f62bb4ab5a24",
+  "requested_version": "46.2",
+  "template_generated_by": "46.3",
+  "completed": true,
+  "settings": {
+    "task": {
+      "kind": "regression",
+      "loss": {
+        "kind": "poisson"
+      }
+    },
+    "node_model": {
+      "kind": "constant"
+    },
+    "max_depth": 6,
+    "min_samples_leaf": 2,
+    "min_gain": 0.0,
+    "interactions": true,
+    "linear_splits": false,
+    "significance_level": 0.1,
+    "max_split_candidates": 0,
+    "pruning": {
+      "kind": "none"
+    },
+    "seed": 0,
+    "class_priors": null,
+    "class_costs": null,
+    "mtry": null
+  },
+  "tolerances": {
+    "cutpoint_absolute": 1e-09,
+    "prediction_absolute": 5e-05,
+    "prediction_relative": 5e-06,
+    "probability_absolute": 5e-06
+  },
+  "returncode": 0,
+  "result": {
+    "version": "46.2",
+    "build_date": "April 27, 2026",
+    "outcome": "fitted",
+    "classes": [],
+    "leaf_count": 27,
+    "splits": [
+      {
+        "node_id": 1,
+        "feature": "a",
+        "native_fields": [
+          "c",
+          "a",
+          "a",
+          "1",
+          "R"
+        ],
+        "conditions": [
+          "a = \"R\"",
+          "a /= \"R\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "R"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 2,
+        "feature": "c",
+        "native_fields": [
+          "c",
+          "c",
+          "c",
+          "1",
+          "Y"
+        ],
+        "conditions": [
+          "c = \"Y\"",
+          "c /= \"Y\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "Y"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 4,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "2",
+          "A",
+          "B"
+        ],
+        "conditions": [
+          "b = \"A\", \"B\"",
+          "b /= \"A\", \"B\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "A",
+          "B"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 8,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "B"
+        ],
+        "conditions": [
+          "b = \"B\"",
+          "b /= \"B\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "B"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 9,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "D"
+        ],
+        "conditions": [
+          "b = \"D\"",
+          "b /= \"D\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "D"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 19,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "E"
+        ],
+        "conditions": [
+          "b = \"E\"",
+          "b /= \"E\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "E"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 5,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "2",
+          "A",
+          "B"
+        ],
+        "conditions": [
+          "b = \"A\", \"B\"",
+          "b /= \"A\", \"B\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "A",
+          "B"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 10,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "A"
+        ],
+        "conditions": [
+          "b = \"A\"",
+          "b /= \"A\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "A"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 11,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "E"
+        ],
+        "conditions": [
+          "b = \"E\"",
+          "b /= \"E\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "E"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 23,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "D"
+        ],
+        "conditions": [
+          "b = \"D\"",
+          "b /= \"D\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "D"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 3,
+        "feature": "a",
+        "native_fields": [
+          "c",
+          "a",
+          "a",
+          "1",
+          "P"
+        ],
+        "conditions": [
+          "a = \"P\"",
+          "a /= \"P\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "P"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 6,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "A"
+        ],
+        "conditions": [
+          "b = \"A\"",
+          "b /= \"A\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "A"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 13,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "C"
+        ],
+        "conditions": [
+          "b = \"C\"",
+          "b /= \"C\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "C"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 26,
+        "feature": "c",
+        "native_fields": [
+          "c",
+          "c",
+          "c",
+          "1",
+          "Y"
+        ],
+        "conditions": [
+          "c = \"Y\"",
+          "c /= \"Y\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "Y"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 27,
+        "feature": "c",
+        "native_fields": [
+          "c",
+          "c",
+          "c",
+          "1",
+          "X"
+        ],
+        "conditions": [
+          "c = \"X\"",
+          "c /= \"X\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "X"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 54,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "B"
+        ],
+        "conditions": [
+          "b = \"B\"",
+          "b /= \"B\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "B"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 55,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "D"
+        ],
+        "conditions": [
+          "b = \"D\"",
+          "b /= \"D\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "D"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 7,
+        "feature": "c",
+        "native_fields": [
+          "c",
+          "c",
+          "c",
+          "1",
+          "Y"
+        ],
+        "conditions": [
+          "c = \"Y\"",
+          "c /= \"Y\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "Y"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 14,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "2",
+          "A",
+          "B"
+        ],
+        "conditions": [
+          "b = \"A\", \"B\"",
+          "b /= \"A\", \"B\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "A",
+          "B"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 28,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "A"
+        ],
+        "conditions": [
+          "b = \"A\"",
+          "b /= \"A\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "A"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 29,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "E"
+        ],
+        "conditions": [
+          "b = \"E\"",
+          "b /= \"E\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "E"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 59,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "C"
+        ],
+        "conditions": [
+          "b = \"C\"",
+          "b /= \"C\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "C"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 15,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "2",
+          "B",
+          "D"
+        ],
+        "conditions": [
+          "b = \"B\", \"D\"",
+          "b /= \"B\", \"D\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "B",
+          "D"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 30,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "D"
+        ],
+        "conditions": [
+          "b = \"D\"",
+          "b /= \"D\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "D"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 31,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "E"
+        ],
+        "conditions": [
+          "b = \"E\"",
+          "b /= \"E\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "E"
+        ],
+        "unknown_left": false
+      },
+      {
+        "node_id": 63,
+        "feature": "b",
+        "native_fields": [
+          "c",
+          "b",
+          "b",
+          "1",
+          "C"
+        ],
+        "conditions": [
+          "b = \"C\"",
+          "b /= \"C\""
+        ],
+        "missing_left": false,
+        "kind": "categorical",
+        "left_categories": [
+          "C"
+        ],
+        "unknown_left": false
+      }
+    ],
+    "predictions": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      2.4,
+      2.4,
+      2.4,
+      2.4,
+      2.4,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      1.2,
+      3.4,
+      3.4,
+      3.4,
+      3.4,
+      3.4,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      1.8,
+      1.8,
+      1.8,
+      1.8,
+      1.8,
+      3.2,
+      3.2,
+      3.2,
+      3.2,
+      3.2,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      2.2,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.8,
+      2.8,
+      2.8,
+      2.8,
+      2.8,
+      6.2,
+      6.2,
+      6.2,
+      6.2,
+      6.2,
+      3.6,
+      3.6,
+      3.6,
+      3.6,
+      3.6,
+      4.4,
+      4.4,
+      4.4,
+      4.4,
+      4.4,
+      4.4,
+      4.4,
+      4.4,
+      4.4,
+      4.4,
+      3.2,
+      3.2,
+      3.2,
+      3.2,
+      3.2,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      1.8,
+      1.8,
+      1.8,
+      1.8,
+      1.8,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0
+    ],
+    "observed": [
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0,
+      4.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0,
+      2.0,
+      3.0,
+      2.0,
+      4.0,
+      1.0,
+      2.0,
+      0.0,
+      4.0,
+      0.0,
+      2.0,
+      1.0,
+      2.0,
+      3.0,
+      0.0,
+      1.0,
+      0.0,
+      2.0,
+      3.0,
+      2.0,
+      1.0,
+      2.0,
+      0.0,
+      1.0,
+      1.0,
+      3.0,
+      1.0,
+      3.0,
+      2.0,
+      0.0,
+      0.0,
+      3.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      2.0,
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      3.0,
+      3.0,
+      1.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0,
+      1.0,
+      2.0,
+      4.0,
+      5.0,
+      3.0,
+      2.0,
+      2.0,
+      1.0,
+      2.0,
+      2.0,
+      4.0,
+      0.0,
+      3.0,
+      2.0,
+      1.0,
+      2.0,
+      2.0,
+      1.0,
+      3.0,
+      3.0,
+      2.0,
+      4.0,
+      5.0,
+      1.0,
+      3.0,
+      2.0,
+      1.0,
+      1.0,
+      1.0,
+      4.0,
+      3.0,
+      5.0,
+      4.0,
+      2.0,
+      3.0,
+      0.0,
+      9.0,
+      7.0,
+      5.0,
+      6.0,
+      4.0,
+      4.0,
+      5.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      3.0,
+      7.0,
+      8.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      2.0,
+      2.0,
+      2.0,
+      5.0,
+      5.0,
+      4.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      3.0,
+      1.0,
+      1.0,
+      3.0,
+      7.0,
+      2.0,
+      7.0,
+      6.0,
+      3.0,
+      3.0,
+      2.0,
+      4.0,
+      4.0,
+      2.0
+    ],
+    "terminal_node_ids": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      108,
+      108,
+      108,
+      108,
+      108,
+      111,
+      111,
+      111,
+      111,
+      111,
+      53,
+      53,
+      53,
+      53,
+      53,
+      52,
+      52,
+      52,
+      52,
+      52,
+      109,
+      109,
+      109,
+      109,
+      109,
+      110,
+      110,
+      110,
+      110,
+      110,
+      109,
+      109,
+      109,
+      109,
+      109,
+      111,
+      111,
+      111,
+      111,
+      111,
+      127,
+      127,
+      127,
+      127,
+      127,
+      56,
+      56,
+      56,
+      56,
+      56,
+      61,
+      61,
+      61,
+      61,
+      61,
+      57,
+      57,
+      57,
+      57,
+      57,
+      126,
+      126,
+      126,
+      126,
+      126,
+      118,
+      118,
+      118,
+      118,
+      118,
+      60,
+      60,
+      60,
+      60,
+      60,
+      119,
+      119,
+      119,
+      119,
+      119,
+      62,
+      62,
+      62,
+      62,
+      62,
+      58,
+      58,
+      58,
+      58,
+      58,
+      20,
+      20,
+      20,
+      20,
+      20,
+      17,
+      17,
+      17,
+      17,
+      17,
+      21,
+      21,
+      21,
+      21,
+      21,
+      16,
+      16,
+      16,
+      16,
+      16,
+      47,
+      47,
+      47,
+      47,
+      47,
+      39,
+      39,
+      39,
+      39,
+      39,
+      46,
+      46,
+      46,
+      46,
+      46,
+      18,
+      18,
+      18,
+      18,
+      18,
+      22,
+      22,
+      22,
+      22,
+      22,
+      38,
+      38,
+      38,
+      38,
+      38
+    ],
+    "probabilities": []
+  },
+  "file_sha256": {
+    "data.dsc": "72347f8784d94e9647caae9ad59789d345e5e8aa6ff1119b06abf74838951641",
+    "data.txt": "0caae87a89cc2f17765dda4390b86c790b2b2a7823d7b054177c35420b4be6b6",
+    "data.csv": "8f80cb05c5b9329dbb260bb744284f9a28e802990aadd542063f033d4ab7e3de",
+    "input.txt": "579d593fbd656aa6ab66414f70c5484ffb5e7a3f479b9d56237a825d73259d91",
+    "dataset.json": "e23b5fcd7812acb85c2c18fd561a9ef98b7cbf32f407b214bd5700d4144f0af0",
+    "options.json": "89473e5636b6ccaf59fcfa23d97e9726c0b786e1ae1e4d768c69d2ac5f624e54",
+    "stdout.txt": "c8dd28772cb0282672cd51b7cb91b3a5cfedf8c1366f8e7b79d2819e6fb444b8",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "report.out": "6e74b4e645e97999a140eb0837ea752c8d06e1a99db6b1a08caafb86e538229d",
+    "splits.txt": "65d878ee178f66d206cf790b134fc096256f952d1d32c6a8bec60a4c6d9ced76",
+    "predictions.txt": "9979ea2999cea4741faa178609d6a6608b50d03c508a37092ce7bbbc8f03c13a"
+  }
+}

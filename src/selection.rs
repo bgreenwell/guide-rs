@@ -12,6 +12,8 @@ pub(crate) struct Selection {
     pub features: Vec<usize>,
     pub diagnostics: Vec<SelectionDiagnostic>,
     pub pair: bool,
+    /// Whether interaction tests ran at this node.
+    pub pair_tested: bool,
     pub linear: Option<Projection>,
 }
 pub(crate) struct Projection {
@@ -138,6 +140,57 @@ fn strongest(mode: SelectionMode, tests: impl Iterator<Item = (f64, usize, f64)>
         .min_by(|a, b| a.1.2.total_cmp(&b.1.2).then(a.0.cmp(&b.0)))
         .map(|(k, _)| k)
 }
+/// Index in `diagnostics` of the strongest main-effect test. GUIDE ranks the
+/// 1-df values of all candidate variables, numeric ones first and -1 for those
+/// it cannot test, in decreasing order with its unstable sort, so tests that
+/// tie exactly end up in the sort's order.
+fn strongest_main(
+    ctx: &Context<'_>,
+    mode: SelectionMode,
+    features: &[usize],
+    diagnostics: &[SelectionDiagnostic],
+) -> usize {
+    let tests = || {
+        diagnostics.iter().map(|d| {
+            (
+                d.chi_square,
+                d.degrees_of_freedom,
+                d.log_p_value.unwrap_or(0.0),
+            )
+        })
+    };
+    let best = strongest(mode, tests()).unwrap_or(0);
+    let same = |d: &SelectionDiagnostic| {
+        d.chi_square == diagnostics[best].chi_square
+            && d.degrees_of_freedom == diagnostics[best].degrees_of_freedom
+    };
+    if mode != SelectionMode::Fit || diagnostics.iter().filter(|d| same(d)).count() < 2 {
+        return best;
+    }
+    let numeric = |j: &usize| matches!(ctx.data.schema[*j].feature_type, FeatureType::Numeric);
+    let mut order: Vec<usize> = features.iter().copied().filter(numeric).collect();
+    order.extend(features.iter().copied().filter(|j| !numeric(j)));
+    let mut keys: Vec<f64> = order
+        .iter()
+        .map(|&j| {
+            diagnostics
+                .iter()
+                .find(|d| d.feature == j)
+                .map_or(1.0, |d| {
+                    -stats::guide_chi_square_1df(
+                        d.chi_square,
+                        d.degrees_of_freedom,
+                        d.log_p_value.unwrap_or(0.0),
+                    )
+                })
+        })
+        .collect();
+    crate::discriminant::slatec_sort(&mut keys, &mut order);
+    diagnostics
+        .iter()
+        .position(|d| d.feature == order[0])
+        .unwrap_or(best)
+}
 /// Quantile cuts of sorted values into four groups, or three, with one
 /// group fewer when values are missing, kept up to the first repeated cut:
 /// quartiles 0, 0 and 41 give the single cut 0, not the two cuts 0 and 41.
@@ -235,10 +288,18 @@ pub(crate) fn select(
     features: &[usize],
     mode: SelectionMode,
 ) -> Selection {
+    let dual_class = match ctx.loss {
+        crate::Loss::DualQuantile { lower, upper } => {
+            Some(dual_quantile_class(ctx, ids, lower, upper))
+        }
+        _ => None,
+    };
     let labels: Vec<usize> = ids
         .iter()
         .map(|&i| {
-            if let LeafModel::Quantiles { lower, upper } = model {
+            if let Some(class) = &dual_class {
+                class(ctx.y[i])
+            } else if let LeafModel::Quantiles { lower, upper } = model {
                 if ctx.y[i] < *lower {
                     0
                 } else if ctx.y[i] > *upper {
@@ -277,20 +338,45 @@ pub(crate) fn select(
     }
     selection
 }
-/// GUIDE 34.2 groups Poisson rows by whether their Anscombe residual,
-/// `1.5 (y^(2/3) - mu^(2/3)) / mu^(1/6)`, lies above the mean residual.
+/// GUIDE's three classes of a two-quantile node: below, between and above the
+/// unweighted sample quantiles, whatever the weights. Rows exactly at a quantile
+/// all go down a class when more rows lie above than below, counting those at a
+/// quantile as half, and up otherwise.
+pub(crate) fn dual_quantile_class(
+    ctx: &Context<'_>,
+    ids: &[usize],
+    lower: f64,
+    upper: f64,
+) -> impl Fn(f64) -> usize + use<> {
+    let unit: Vec<(f64, f64)> = ids.iter().map(|&i| (ctx.y[i], 1.0)).collect();
+    let q1 = stats::weighted_quantile(&unit, lower);
+    let q2 = stats::weighted_quantile(&unit, upper);
+    let count = |f: &dyn Fn(f64) -> bool| ids.iter().filter(|&&i| f(ctx.y[i])).count();
+    let above = 2 * count(&|y| y > q2) + count(&|y| y == q2);
+    let below = 2 * count(&|y| y < q1) + count(&|y| y == q1);
+    let down = above > below;
+    move |y| {
+        if y < q1 || (down && y == q1) {
+            0
+        } else if y > q2 || (!down && y == q2) {
+            2
+        } else {
+            1
+        }
+    }
+}
+/// GUIDE groups Poisson rows by the sign of their bias-corrected Anscombe
+/// residual, `y^(2/3) - (mu^(2/3) - mu^(-1/3) / 9)` up to a positive factor.
+/// The correction is the leading term of `E[y^(2/3)]`.
 fn anscombe_groups(ctx: &Context<'_>, ids: &[usize], model: &LeafModel) -> Vec<usize> {
-    let r: Vec<f64> = ids
-        .iter()
+    ids.iter()
         .map(|&i| {
             let mu = model
                 .fitting_scalar(&ctx.data.rows[i], ctx.data.offset(i), &ctx.loss)
                 .max(f64::MIN_POSITIVE);
-            1.5 * (ctx.y[i].powf(2.0 / 3.0) - mu.powf(2.0 / 3.0)) / mu.powf(1.0 / 6.0)
+            usize::from(ctx.y[i].powf(2.0 / 3.0) > mu.powf(2.0 / 3.0) - mu.powf(-1.0 / 3.0) / 9.0)
         })
-        .collect();
-    let mean = r.iter().sum::<f64>() / r.len().max(1) as f64;
-    r.iter().map(|&v| usize::from(v > mean)).collect()
+        .collect()
 }
 /// GUIDE 28.1 puts quantile rows with zero residuals in the smaller of the
 /// positive and negative residual groups; probes show the positive group
@@ -384,6 +470,7 @@ pub(crate) fn select_with_test(
         features: vec![],
         diagnostics,
         pair: false,
+        pair_tested: false,
         linear: None,
     };
     if eligible.is_empty() {
@@ -392,14 +479,7 @@ pub(crate) fn select_with_test(
     // Every diagnostic constructed above contains a log tail, and eligibility
     // guarantees one exists; features are in index order, so ties go to the
     // lower index.
-    let best = &selection.diagnostics[strongest(
-        mode,
-        selection
-            .diagnostics
-            .iter()
-            .map(|d| (d.chi_square, d.degrees_of_freedom, d.log_p_value.unwrap())),
-    )
-    .unwrap()];
+    let best = &selection.diagnostics[strongest_main(ctx, mode, features, &selection.diagnostics)];
     selection.features = vec![best.feature];
     let best_main_log_p = best.log_p_value.unwrap();
     // Pinned multiple-linear SSE controls stop when the sole nonconstant
@@ -408,8 +488,9 @@ pub(crate) fn select_with_test(
     // Keep all diagnostics, and leave multi-predictor interaction/projection
     // selection intact; the singleton rule cannot be generalized to it.
     if mode == SelectionMode::Fit
-        && ctx.options.node_model == crate::NodeModel::Linear
-        && ctx.loss == crate::Loss::SquaredError
+        && (ctx.options.node_model == crate::NodeModel::Linear
+            && ctx.loss == crate::Loss::SquaredError
+            || ctx.loss == crate::Loss::Poisson)
         && eligible.len() == 1
         && best.chi_square == 0.0
     {
@@ -418,11 +499,10 @@ pub(crate) fn select_with_test(
     }
     let log_alpha = ctx.options.significance_level.ln();
     let main_log_threshold = log_alpha - (eligible.len() as f64).ln();
-    if ctx.options.interactions
+    selection.pair_tested = ctx.options.interactions
         && ctx.pair_tests()
-        && eligible.len() > 1
-        && best_main_log_p >= main_log_threshold
-    {
+        && (eligible.len() == 1 || best_main_log_p >= main_log_threshold);
+    if selection.pair_tested && eligible.len() > 1 {
         let bins: Vec<Vec<usize>> = ordered_map(
             &eligible,
             parallel,

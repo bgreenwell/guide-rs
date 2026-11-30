@@ -4,16 +4,18 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 
+pub(crate) fn category_level_order(a: &Option<String>, b: &Option<String>) -> std::cmp::Ordering {
+    a.as_deref()
+        .unwrap_or("NA")
+        .cmp(b.as_deref().unwrap_or("NA"))
+        .then_with(|| a.cmp(b))
+}
+
 pub(crate) fn sorted_category_levels(
     levels: impl Iterator<Item = Option<String>>,
 ) -> Vec<Option<String>> {
     let mut levels: Vec<_> = levels.collect();
-    levels.sort_by(|a, b| {
-        a.as_deref()
-            .unwrap_or("NA")
-            .cmp(b.as_deref().unwrap_or("NA"))
-            .then_with(|| a.cmp(b))
-    });
+    levels.sort_by(category_level_order);
     levels.dedup();
     levels
 }
@@ -223,7 +225,7 @@ pub(crate) struct Context<'a> {
     linear_min_samples: Option<usize>,
     /// Fewest rows for a linear model when scoring a candidate child.
     linear_split_min_samples: Option<usize>,
-    linear_category_levels: Vec<Vec<Option<String>>>,
+    pub(crate) category_levels: Vec<Vec<Option<String>>>,
     global_prediction_bounds: Option<PredictionBounds>,
 }
 /// Whether numerical cuts follow GUIDE's scan of at most 100 positions, not an
@@ -346,12 +348,14 @@ impl<'a> Context<'a> {
             .collect();
         // Native LS designs use all input rows, including excluded targets and
         // zero weights. Missing categorical values sort as the DSC token "NA".
-        let linear_category_levels: Vec<_> = data
+        let category_levels: Vec<_> = data
             .schema
             .iter()
             .enumerate()
             .map(|(j, f)| {
-                if f.role.fits() && matches!(f.feature_type, FeatureType::Categorical) {
+                if matches!(f.feature_type, FeatureType::Categorical)
+                    && (f.role.fits() || uses_cut_scan(&loss, &options.node_model))
+                {
                     sorted_category_levels(data.rows.iter().map(|row| row[j].label()))
                 } else {
                     vec![]
@@ -375,7 +379,7 @@ impl<'a> Context<'a> {
                 .iter()
                 .map(|(j, f)| {
                     if matches!(f.feature_type, FeatureType::Categorical) {
-                        linear_category_levels[*j].len().saturating_sub(1)
+                        category_levels[*j].len().saturating_sub(1)
                     } else {
                         1
                     }
@@ -484,7 +488,7 @@ impl<'a> Context<'a> {
             class_frequencies,
             linear_min_samples,
             linear_split_min_samples,
-            linear_category_levels,
+            category_levels,
             global_prediction_bounds,
         })
     }
@@ -513,8 +517,12 @@ impl<'a> Context<'a> {
             return self.classification_leaf(counts);
         }
         if let Loss::DualQuantile { lower, upper } = self.loss {
-            let values: Vec<(f64, f64)> =
-                ids.iter().map(|&i| (self.y[i], self.weights[i])).collect();
+            // GUIDE scores cuts at the children's weighted quantiles but reports
+            // a node's quantiles ignoring weights.
+            let values: Vec<(f64, f64)> = ids
+                .iter()
+                .map(|&i| (self.y[i], if child { self.weights[i] } else { 1.0 }))
+                .collect();
             return LeafModel::Quantiles {
                 lower: stats::weighted_quantile(&values, lower),
                 upper: stats::weighted_quantile(&values, upper),
@@ -797,7 +805,7 @@ impl<'a> Context<'a> {
                 if self.options.node_model == NodeModel::Linear && self.loss == Loss::SquaredError {
                     let local =
                         sorted_category_levels(ids.iter().map(|&i| self.data.rows[i][j].label()));
-                    let global = self.linear_category_levels[j].first();
+                    let global = self.category_levels[j].first();
                     // With the global reference absent, the last local dummy
                     // aliases the intercept in GUIDE's sequential rank check.
                     // Rebase explicitly so pivoted QR preserves its prediction
