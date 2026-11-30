@@ -1,0 +1,1023 @@
+{
+  "format_version": 1,
+  "algorithm_version": "guide-rs-0.1-experimental-reference29",
+  "schema": [
+    {
+      "name": "x0",
+      "feature_type": {
+        "kind": "numeric"
+      },
+      "role": "both"
+    },
+    {
+      "name": "x1",
+      "feature_type": {
+        "kind": "numeric"
+      },
+      "role": "both"
+    }
+  ],
+  "classes": [],
+  "options": {
+    "task": {
+      "kind": "regression",
+      "loss": {
+        "kind": "quantile",
+        "probability": 0.9
+      }
+    },
+    "node_model": {
+      "kind": "linear"
+    },
+    "max_depth": 3,
+    "min_samples_leaf": 5,
+    "min_gain": 1e-12,
+    "interactions": true,
+    "linear_splits": false,
+    "significance_level": 0.1,
+    "max_split_candidates": 100,
+    "pruning": {
+      "kind": "none"
+    },
+    "seed": 0,
+    "class_priors": null,
+    "class_costs": null,
+    "mtry": null
+  },
+  "input": null,
+  "requires_exposure": false,
+  "ensemble": null,
+  "trees": [
+    {
+      "root": {
+        "id": 0,
+        "sample_count": 160,
+        "weight_sum": 160.0,
+        "risk": 0.2892658063863037,
+        "impurity": 46.2825290218086,
+        "model": {
+          "kind": "linear",
+          "intercept": 6.601472446789021,
+          "coefficients": [
+            0.5788915743291445,
+            1.2527092488523217,
+            1.2684479708728447
+          ],
+          "terms": [
+            {
+              "feature": 0,
+              "power": 1,
+              "category": null,
+              "center": 0.051500672974787595,
+              "scale": 1.1031057106974265,
+              "impute": 0.051500672974787595,
+              "missing_indicator": false
+            },
+            {
+              "feature": 1,
+              "power": 1,
+              "category": null,
+              "center": 4.832389341879147,
+              "scale": 2.9391405866403737,
+              "impute": 4.832389341879147,
+              "missing_indicator": false
+            },
+            {
+              "feature": 1,
+              "power": 1,
+              "category": null,
+              "center": 0.0,
+              "scale": 1.0,
+              "impute": 0.0,
+              "missing_indicator": true
+            }
+          ],
+          "loss": {
+            "kind": "quantile",
+            "probability": 0.9
+          },
+          "converged": true
+        },
+        "diagnostics": [
+          {
+            "feature": 0,
+            "chi_square": 3.3333333333333335,
+            "degrees_of_freedom": 3,
+            "p_value": 0.343030146138244,
+            "importance_p_value": 0.343030146138244,
+            "log_p_value": -1.0699369460623913,
+            "importance_log_p_value": -1.0699369460623913,
+            "interaction_with": null
+          },
+          {
+            "feature": 1,
+            "chi_square": 0.6169690098261525,
+            "degrees_of_freedom": 3,
+            "p_value": 0.8925369550453787,
+            "importance_p_value": 0.8925369550453787,
+            "log_p_value": -0.11368735997224706,
+            "importance_log_p_value": -0.11368735997224706,
+            "interaction_with": null
+          }
+        ],
+        "split": {
+          "kind": "numeric",
+          "feature": 0,
+          "threshold": 0.041122349755540896,
+          "missing_left": false
+        },
+        "left": {
+          "id": 1,
+          "sample_count": 83,
+          "weight_sum": 83.0,
+          "risk": 0.14074357931272416,
+          "impurity": 22.518972690035866,
+          "model": {
+            "kind": "linear",
+            "intercept": 6.082510129298534,
+            "coefficients": [
+              0.19244894326236087,
+              1.4199904402569825,
+              1.6290096582375255
+            ],
+            "terms": [
+              {
+                "feature": 0,
+                "power": 1,
+                "category": null,
+                "center": -0.8019396058671096,
+                "scale": 0.6227209359389477,
+                "impute": -0.8019396058671096,
+                "missing_indicator": false
+              },
+              {
+                "feature": 1,
+                "power": 1,
+                "category": null,
+                "center": 5.38058345942702,
+                "scale": 2.9404061119300553,
+                "impute": 5.38058345942702,
+                "missing_indicator": false
+              },
+              {
+                "feature": 1,
+                "power": 1,
+                "category": null,
+                "center": 0.0,
+                "scale": 1.0,
+                "impute": 0.0,
+                "missing_indicator": true
+              }
+            ],
+            "loss": {
+              "kind": "quantile",
+              "probability": 0.9
+            },
+            "converged": true
+          },
+          "diagnostics": [
+            {
+              "feature": 0,
+              "chi_square": 4.268571428571429,
+              "degrees_of_freedom": 3,
+              "p_value": 0.2338856274103379,
+              "importance_p_value": 0.2338856274103379,
+              "log_p_value": -1.452923054862977,
+              "importance_log_p_value": -1.452923054862977,
+              "interaction_with": null
+            },
+            {
+              "feature": 1,
+              "chi_square": 0.38940833333333336,
+              "degrees_of_freedom": 3,
+              "p_value": 0.9424216892844579,
+              "importance_p_value": 0.9424216892844579,
+              "log_p_value": -0.05930245140434694,
+              "importance_log_p_value": -0.05930245140434694,
+              "interaction_with": null
+            }
+          ],
+          "split": {
+            "kind": "numeric",
+            "feature": 0,
+            "threshold": -0.646488317123187,
+            "missing_left": false
+          },
+          "left": {
+            "id": 2,
+            "sample_count": 46,
+            "weight_sum": 46.0,
+            "risk": 0.06657072566825713,
+            "impurity": 10.65131610692114,
+            "model": {
+              "kind": "linear",
+              "intercept": 6.170614678065685,
+              "coefficients": [
+                0.2074475281838056,
+                1.6976049431502593,
+                -2.3495210685450374
+              ],
+              "terms": [
+                {
+                  "feature": 0,
+                  "power": 1,
+                  "category": null,
+                  "center": -1.2369908343942668,
+                  "scale": 0.49217141255092867,
+                  "impute": -1.2369908343942668,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 5.291656603529008,
+                  "scale": 3.0819660090661,
+                  "impute": 5.291656603529008,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 0.0,
+                  "scale": 1.0,
+                  "impute": 0.0,
+                  "missing_indicator": true
+                }
+              ],
+              "loss": {
+                "kind": "quantile",
+                "probability": 0.9
+              },
+              "converged": true
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 1.985012919896641,
+                "degrees_of_freedom": 2,
+                "p_value": 0.3706465151395398,
+                "importance_p_value": 0.3706465151395398,
+                "log_p_value": -0.9925064599483215,
+                "importance_log_p_value": -0.9925064599483215,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 0.7352528608342561,
+                "degrees_of_freedom": 2,
+                "p_value": 0.6923757839155477,
+                "importance_p_value": 0.6923757839155477,
+                "log_p_value": -0.3676264304171285,
+                "importance_log_p_value": -0.3676264304171285,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 0,
+              "threshold": -1.7250043759634335,
+              "missing_left": false
+            },
+            "left": {
+              "id": 3,
+              "sample_count": 9,
+              "weight_sum": 9.0,
+              "risk": 0.0038903121289779853,
+              "impurity": 0.6224499406364776,
+              "model": {
+                "kind": "linear",
+                "intercept": 3.642102956144244,
+                "coefficients": [
+                  -0.30987793441755884,
+                  0.16082220320171595,
+                  -2.0003341438688307
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": -2.0560314143676974,
+                    "scale": 0.2282769348947144,
+                    "impute": -2.0560314143676974,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 5.530061845674698,
+                    "scale": 2.534922001369562,
+                    "impute": 5.530061845674698,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.0,
+                    "scale": 1.0,
+                    "impute": 0.0,
+                    "missing_indicator": true
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 4,
+              "sample_count": 37,
+              "weight_sum": 37.0,
+              "risk": 0.04977978596816101,
+              "impurity": 7.964765754905762,
+              "model": {
+                "kind": "linear",
+                "intercept": 6.232634095917254,
+                "coefficients": [
+                  0.10101490640269153,
+                  1.75593745842521,
+                  -2.303245726470656
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": -1.0377647473737026,
+                    "scale": 0.292597659590667,
+                    "impute": -1.0377647473737026,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 5.233861393311869,
+                    "scale": 3.1978569119817797,
+                    "impute": 5.233861393311869,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.0,
+                    "scale": 1.0,
+                    "impute": 0.0,
+                    "missing_indicator": true
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "id": 5,
+            "sample_count": 37,
+            "weight_sum": 37.0,
+            "risk": 0.05721088482750576,
+            "impurity": 9.153741572400921,
+            "model": {
+              "kind": "linear",
+              "intercept": 5.733795782671467,
+              "coefficients": [
+                0.37942994105111955,
+                1.100764464913911,
+                2.2911726828010925
+              ],
+              "terms": [
+                {
+                  "feature": 0,
+                  "power": 1,
+                  "category": null,
+                  "center": -0.26106510553604817,
+                  "scale": 0.20218906271563925,
+                  "impute": -0.26106510553604817,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 5.487818785656985,
+                  "scale": 2.75624855063517,
+                  "impute": 5.487818785656985,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 0.0,
+                  "scale": 1.0,
+                  "impute": 0.0,
+                  "missing_indicator": true
+                }
+              ],
+              "loss": {
+                "kind": "quantile",
+                "probability": 0.9
+              },
+              "converged": true
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 0.6342754467754468,
+                "degrees_of_freedom": 2,
+                "p_value": 0.7282304538537965,
+                "importance_p_value": 0.7282304538537965,
+                "log_p_value": -0.31713772338772367,
+                "importance_log_p_value": -0.31713772338772367,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 0.39572192513368976,
+                "degrees_of_freedom": 2,
+                "p_value": 0.8204839231862686,
+                "importance_p_value": 0.8204839231862686,
+                "log_p_value": -0.19786096256684507,
+                "importance_log_p_value": -0.19786096256684507,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 0,
+              "threshold": -0.3816698051772023,
+              "missing_left": false
+            },
+            "left": {
+              "id": 6,
+              "sample_count": 12,
+              "weight_sum": 12.0,
+              "risk": 0.008699232604197398,
+              "impurity": 1.3918772166715838,
+              "model": {
+                "kind": "linear",
+                "intercept": 4.259848336571001,
+                "coefficients": [
+                  -0.5085667678792175,
+                  0.11237277301827343
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": -0.4793610301023337,
+                    "scale": 0.06535275888582999,
+                    "impute": -0.4793610301023337,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 6.008374037886612,
+                    "scale": 2.2640190758018157,
+                    "impute": 6.008374037886612,
+                    "missing_indicator": false
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 7,
+              "sample_count": 25,
+              "weight_sum": 25.0,
+              "risk": 0.0331563201455296,
+              "impurity": 5.305011223284736,
+              "model": {
+                "kind": "linear",
+                "intercept": 6.144692337749657,
+                "coefficients": [
+                  -0.06720762135272897,
+                  1.2086982577381562,
+                  1.7787750626727172
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": -0.15628306174423107,
+                    "scale": 0.15684443110076157,
+                    "impute": -0.15628306174423107,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 5.203879557168097,
+                    "scale": 2.952348926492883,
+                    "impute": 5.203879557168097,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.0,
+                    "scale": 1.0,
+                    "impute": 0.0,
+                    "missing_indicator": true
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        "right": {
+          "id": 8,
+          "sample_count": 77,
+          "weight_sum": 77.0,
+          "risk": 0.12680361678434995,
+          "impurity": 20.28857868549599,
+          "model": {
+            "kind": "linear",
+            "intercept": 7.382547894165722,
+            "coefficients": [
+              0.048793143821766256,
+              1.3781214670823978,
+              -0.079078181762506
+            ],
+            "terms": [
+              {
+                "feature": 0,
+                "power": 1,
+                "category": null,
+                "center": 0.9714427917264429,
+                "scale": 0.692167636812429,
+                "impute": 0.9714427917264429,
+                "missing_indicator": false
+              },
+              {
+                "feature": 1,
+                "power": 1,
+                "category": null,
+                "center": 4.24503850164928,
+                "scale": 2.821987226810679,
+                "impute": 4.24503850164928,
+                "missing_indicator": false
+              },
+              {
+                "feature": 1,
+                "power": 1,
+                "category": null,
+                "center": 0.0,
+                "scale": 1.0,
+                "impute": 0.0,
+                "missing_indicator": true
+              }
+            ],
+            "loss": {
+              "kind": "quantile",
+              "probability": 0.9
+            },
+            "converged": true
+          },
+          "diagnostics": [
+            {
+              "feature": 0,
+              "chi_square": 2.1481596147230824,
+              "degrees_of_freedom": 3,
+              "p_value": 0.5422313513420178,
+              "importance_p_value": 0.5422313513420178,
+              "log_p_value": -0.6120625211214693,
+              "importance_log_p_value": -0.6120625211214693,
+              "interaction_with": null
+            },
+            {
+              "feature": 1,
+              "chi_square": 0.30155051150895135,
+              "degrees_of_freedom": 3,
+              "p_value": 0.9597366076484136,
+              "importance_p_value": 0.9597366076484136,
+              "log_p_value": -0.04109639919867796,
+              "importance_log_p_value": -0.04109639919867796,
+              "interaction_with": null
+            }
+          ],
+          "split": {
+            "kind": "numeric",
+            "feature": 0,
+            "threshold": 0.5265967455585198,
+            "missing_left": false
+          },
+          "left": {
+            "id": 9,
+            "sample_count": 24,
+            "weight_sum": 24.0,
+            "risk": 0.030581649585154313,
+            "impurity": 4.89306393362469,
+            "model": {
+              "kind": "linear",
+              "intercept": 6.843811658616663,
+              "coefficients": [
+                -1.3855659191263545,
+                0.7999571850678575,
+                -0.6348963878569572
+              ],
+              "terms": [
+                {
+                  "feature": 0,
+                  "power": 1,
+                  "category": null,
+                  "center": 0.33128235809142753,
+                  "scale": 0.14321889822039457,
+                  "impute": 0.33128235809142753,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 4.536743780039493,
+                  "scale": 2.802988646564303,
+                  "impute": 4.536743780039493,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 0.0,
+                  "scale": 1.0,
+                  "impute": 0.0,
+                  "missing_indicator": true
+                }
+              ],
+              "loss": {
+                "kind": "quantile",
+                "probability": 0.9
+              },
+              "converged": true
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 2.2857142857142856,
+                "degrees_of_freedom": 2,
+                "p_value": 0.3189065573239701,
+                "importance_p_value": 0.3189065573239701,
+                "log_p_value": -1.142857142857144,
+                "importance_log_p_value": -1.142857142857144,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 0.7272727272727273,
+                "degrees_of_freedom": 2,
+                "p_value": 0.6951439283988785,
+                "importance_p_value": 0.6951439283988785,
+                "log_p_value": -0.36363636363636404,
+                "importance_log_p_value": -0.36363636363636404,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 0,
+              "threshold": 0.3290579174839749,
+              "missing_left": false
+            },
+            "left": {
+              "id": 10,
+              "sample_count": 11,
+              "weight_sum": 11.0,
+              "risk": 0.009938244452614334,
+              "impurity": 1.5901191124182934,
+              "model": {
+                "kind": "linear",
+                "intercept": 7.750250075021521,
+                "coefficients": [
+                  -1.4951241621048756,
+                  1.0845463300138591,
+                  -2.6915459736738367
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.1979036302705267,
+                    "scale": 0.09005834937404407,
+                    "impute": 0.1979036302705267,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 5.812231559644747,
+                    "scale": 2.5938114263459666,
+                    "impute": 5.812231559644747,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.0,
+                    "scale": 1.0,
+                    "impute": 0.0,
+                    "missing_indicator": true
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 11,
+              "sample_count": 13,
+              "weight_sum": 13.0,
+              "risk": 0.008337470908532431,
+              "impurity": 1.333995345365189,
+              "model": {
+                "kind": "linear",
+                "intercept": 5.529374672298204,
+                "coefficients": [
+                  -1.101858840822246,
+                  0.616928685944145,
+                  -1.477611264223496
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.44414128163218963,
+                    "scale": 0.05669933298000203,
+                    "impute": 0.44414128163218963,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 3.473837297035116,
+                    "scale": 2.512367534615826,
+                    "impute": 3.473837297035116,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.0,
+                    "scale": 1.0,
+                    "impute": 0.0,
+                    "missing_indicator": true
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "id": 12,
+            "sample_count": 53,
+            "weight_sum": 53.0,
+            "risk": 0.08364195470560747,
+            "impurity": 13.382712752897195,
+            "model": {
+              "kind": "linear",
+              "intercept": 7.206858968740175,
+              "coefficients": [
+                0.16138789567650555,
+                1.4161389287897388,
+                0.1807914612069536
+              ],
+              "terms": [
+                {
+                  "feature": 0,
+                  "power": 1,
+                  "category": null,
+                  "center": 1.261326761674374,
+                  "scale": 0.6458729959793064,
+                  "impute": 1.261326761674374,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 4.1113402490537645,
+                  "scale": 2.8205880068086104,
+                  "impute": 4.1113402490537645,
+                  "missing_indicator": false
+                },
+                {
+                  "feature": 1,
+                  "power": 1,
+                  "category": null,
+                  "center": 0.0,
+                  "scale": 1.0,
+                  "impute": 0.0,
+                  "missing_indicator": true
+                }
+              ],
+              "loss": {
+                "kind": "quantile",
+                "probability": 0.9
+              },
+              "converged": true
+            },
+            "diagnostics": [
+              {
+                "feature": 0,
+                "chi_square": 0.48424564270152504,
+                "degrees_of_freedom": 2,
+                "p_value": 0.7849597618127547,
+                "importance_p_value": 0.7849597618127547,
+                "log_p_value": -0.24212282135076277,
+                "importance_log_p_value": -0.24212282135076277,
+                "interaction_with": null
+              },
+              {
+                "feature": 1,
+                "chi_square": 0.8189236111111111,
+                "degrees_of_freedom": 2,
+                "p_value": 0.6640075191454711,
+                "importance_p_value": 0.6640075191454711,
+                "log_p_value": -0.4094618055555558,
+                "importance_log_p_value": -0.4094618055555558,
+                "interaction_with": null
+              }
+            ],
+            "split": {
+              "kind": "numeric",
+              "feature": 1,
+              "threshold": 7.199849445848425,
+              "missing_left": true
+            },
+            "left": {
+              "id": 13,
+              "sample_count": 45,
+              "weight_sum": 45.0,
+              "risk": 0.06695781005552595,
+              "impurity": 10.713249608884151,
+              "model": {
+                "kind": "linear",
+                "intercept": 6.746060754984238,
+                "coefficients": [
+                  0.1660969247064302,
+                  0.9969844046761842,
+                  0.6563190793782123
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": 1.32027370953384,
+                    "scale": 0.6647184837251704,
+                    "impute": 1.32027370953384,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 3.1642103715784353,
+                    "scale": 1.9857389755148365,
+                    "impute": 3.1642103715784353,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.0,
+                    "scale": 1.0,
+                    "impute": 0.0,
+                    "missing_indicator": true
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "id": 14,
+              "sample_count": 8,
+              "weight_sum": 8.0,
+              "risk": 0.004545587296579454,
+              "impurity": 0.7272939674527127,
+              "model": {
+                "kind": "linear",
+                "intercept": 7.714276675839197,
+                "coefficients": [
+                  -1.4376570127050752,
+                  2.3533024042624113
+                ],
+                "terms": [
+                  {
+                    "feature": 0,
+                    "power": 1,
+                    "category": null,
+                    "center": 0.929750179964876,
+                    "scale": 0.385659281978962,
+                    "impute": 0.929750179964876,
+                    "missing_indicator": false
+                  },
+                  {
+                    "feature": 1,
+                    "power": 1,
+                    "category": null,
+                    "center": 8.846989636430408,
+                    "scale": 1.0520711412869974,
+                    "impute": 8.846989636430408,
+                    "missing_indicator": false
+                  }
+                ],
+                "loss": {
+                  "kind": "quantile",
+                  "probability": 0.9
+                },
+                "converged": true
+              },
+              "diagnostics": [],
+              "split": null,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "report": {
+    "training_rows": 160,
+    "excluded_rows": 0,
+    "unpruned_leaves": 8,
+    "fitted_leaves": 8,
+    "selected_alpha": 0.0,
+    "pruning_scores": [],
+    "out_of_bag_loss": null,
+    "out_of_bag_rows": 0,
+    "warnings": []
+  }
+}
