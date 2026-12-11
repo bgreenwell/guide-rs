@@ -12,8 +12,10 @@ class SavedModelFixtureTests(unittest.TestCase):
     def manifests(self):
         return [(p.parent, json.loads(p.read_text())) for p in sorted(FIXTURES.glob("*/manifest.json"))]
 
-    def test_first_public_release_is_frozen(self):
-        self.assertIn("0.2.0", [manifest["release"] for _, manifest in self.manifests()])
+    def test_releases_with_new_numerics_are_frozen(self):
+        releases = [manifest["release"] for _, manifest in self.manifests()]
+        for release in ("0.2.0", "0.3.0"):
+            self.assertIn(release, releases)
 
     def test_files_match_their_recorded_hashes(self):
         for root, manifest in self.manifests():
